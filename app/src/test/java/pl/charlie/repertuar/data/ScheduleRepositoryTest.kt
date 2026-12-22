@@ -15,7 +15,7 @@ class ScheduleRepositoryTest {
     private val date = LocalDate.parse("2026-10-30")
     private val film = Film("123", "Przykładowy film", "https://www.charlie.pl/index.php?i=film&id=123")
     private val day = ScheduleDay(date, listOf(film), listOf(Screening("123", date, "18:00", "Studyjna",
-        "https://bilety.charlie.pl/MSI/Default.aspx?event_id=123")), 1_000L)
+        "https://bilety.charlie.pl/MSI/Default.aspx?event_id=123", "digital · napisy")), 1_000L)
     private val offline = object : CinemaSource {
         override suspend fun day(date: LocalDate): ScheduleDay = throw IOException("offline")
         override suspend fun posters(day: ScheduleDay): Map<String, String> = throw IOException("offline")
@@ -74,6 +74,7 @@ class ScheduleRepositoryTest {
         reopened.load()
         assertEquals("Przykładowy film", reopened.library.value.films["123"]?.title)
         assertEquals("18:00", reopened.library.value.days[date]?.screenings?.single()?.time)
+        assertEquals(listOf("digital", "napisy"), reopened.library.value.days[date]?.screenings?.single()?.labels)
         assertEquals(setOf("123"), reopened.library.value.savedIds)
     }
 

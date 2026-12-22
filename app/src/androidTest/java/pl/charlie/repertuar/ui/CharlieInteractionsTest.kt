@@ -304,4 +304,39 @@ class CharlieInteractionsTest {
             assertEquals("https://bilety.charlie.pl/MSI/?event_id=3", selected?.bookingUrl)
         }
     }
+
+    @Test fun screeningLabelsAreVisibleOnScheduleDetailsAndCheckoutSheet() {
+        val labeled = listOf(
+            Screening("one", today, "16:50", "Studyjna", "https://bilety.charlie.pl/MSI/?event_id=1", "digital · napisy"),
+            Screening("one", today, "19:45", "Studyjna", "https://bilety.charlie.pl/MSI/?event_id=2", "digital · napisy"),
+            Screening("two", today, "14:00", "Klubowa", version = "dubbing"),
+            Screening("two", today, "18:00", "Klubowa", version = "digital · napisy"),
+        )
+        val library = Library(
+            days = mapOf(today to ScheduleDay(today, listOf(film, second), labeled, 1_000L)),
+            films = mapOf("one" to film, "two" to second),
+        )
+        compose.setContent { CharlieTheme {
+            CharlieApp(library, false, null, true, {}, {}, {}, {}, today)
+        } }
+        compose.onNodeWithTag("labels-one-Studyjna", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("digital", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("napisy", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("screening-$today|16:50|one|Studyjna")
+            .assertContentDescriptionEquals("16:50, sala Studyjna, digital, napisy")
+
+        compose.onNodeWithTag("labels-two-Klubowa", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("screening-$today|14:00|two|Klubowa").performScrollTo()
+            .assertContentDescriptionEquals("14:00, sala Klubowa, dubbing")
+        compose.onNodeWithTag("screening-$today|18:00|two|Klubowa").performScrollTo()
+            .assertContentDescriptionEquals("18:00, sala Klubowa, digital, napisy")
+
+        compose.onNodeWithTag("screening-$today|16:50|one|Studyjna").performScrollTo().performClick()
+        compose.onNodeWithTag("selected-labels", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("Wróć do przeglądania").performClick()
+
+        compose.onNodeWithTag("film-one").performScrollTo().performClick()
+        compose.onNodeWithTag("film-details").performScrollToNode(hasTestTag("detail-labels-$today|16:50|one|Studyjna"))
+        compose.onNodeWithTag("detail-labels-$today|16:50|one|Studyjna", useUnmergedTree = true).assertIsDisplayed()
+    }
 }

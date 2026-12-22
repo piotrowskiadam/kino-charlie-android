@@ -215,7 +215,9 @@ fun CharlieApp(library: Library, refreshing: Boolean, error: String?, online: Bo
                 Text("Sala ${screening.room}", style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(top = 8.dp).testTag("selected-room"))
-                if (screening.version.isNotBlank()) Text(screening.version, style = MaterialTheme.typography.bodyMedium)
+                if (screening.labels.isNotEmpty()) {
+                    ScreeningLabels(screening.labels, modifier = Modifier.padding(top = 8.dp).testTag("selected-labels"))
+                }
                 Text(if (online) "Wybór miejsc i płatność odbędą się na stronie Kina Charlie. Ceny i dostępność sprawdzisz w kasie online."
                     else "Do zakupu biletu potrzebujesz internetu.", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(vertical = 20.dp))
                 ProgramButton(onClick = { booking = null; onBook(screening) }, enabled = online && SourceLinks.booking(screening.bookingUrl).isNotEmpty(),
@@ -298,20 +300,38 @@ private fun FilmRow(film: Film, screenings: List<Screening>, open: () -> Unit, b
                 if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 8.dp)) {
                     screenings.groupBy { it.room }.forEach { (room, roomScreenings) ->
+                        val distinctLabels = roomScreenings.map { it.labels }.distinct()
+                        val sharedLabels = distinctLabels.singleOrNull().orEmpty()
+                        val mixedLabels = distinctLabels.size > 1
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("Sala $room", style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.testTag("room-${film.id}-$room"))
+                            if (sharedLabels.isNotEmpty()) {
+                                ScreeningLabels(sharedLabels, modifier = Modifier.padding(bottom = 2.dp)
+                                    .testTag("labels-${film.id}-$room"))
+                            }
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 roomScreenings.forEach { screening ->
+                                    val timeLabel = (if (includeDate) screening.date.format(DateTimeFormatter.ofPattern("dd.MM")) + " · " else "") + screening.time
+                                    val description = buildString {
+                                        append("${screening.time}, sala ${screening.room}")
+                                        if (screening.labels.isNotEmpty()) append(", ${screening.labels.joinToString(", ")}")
+                                    }
                                     OutlinedButton(onClick = { book(screening) }, shape = RoundedCornerShape(10.dp),
                                         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
                                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
                                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                                         modifier = Modifier.heightIn(min = 48.dp).testTag("screening-${screening.key}")
-                                            .semantics { contentDescription = "${screening.time}, sala ${screening.room}" }) {
-                                        Text((if (includeDate) screening.date.format(DateTimeFormatter.ofPattern("dd.MM")) + " · " else "") + screening.time,
-                                            fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelLarge)
+                                            .semantics { contentDescription = description }) {
+                                        if (mixedLabels && screening.labels.isNotEmpty()) {
+                                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                                Text(timeLabel, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelLarge)
+                                                Text(screening.labels.joinToString(" · "), style = MaterialTheme.typography.labelMedium)
+                                            }
+                                        } else {
+                                            Text(timeLabel, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelLarge)
+                                        }
                                     }
                                 }
                             }
@@ -355,8 +375,14 @@ private fun FilmDetails(film: Film, library: Library, today: LocalDate, openUrl:
         items(upcoming, key = { it.key }) { screening ->
             ListItem(headlineContent = { Text("Sala ${screening.room}", style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary) },
-                supportingContent = { Text("${screening.date.format(DateLabel).sentenceCase()} · ${screening.time}" +
-                    if (screening.version.isNotBlank()) " · ${screening.version}" else "") },
+                supportingContent = {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("${screening.date.format(DateLabel).sentenceCase()} · ${screening.time}")
+                        if (screening.labels.isNotEmpty()) {
+                            ScreeningLabels(screening.labels, modifier = Modifier.testTag("detail-labels-${screening.key}"))
+                        }
+                    }
+                },
                 trailingContent = { Icon(Icons.Outlined.ConfirmationNumber, null, tint = MaterialTheme.colorScheme.primary) },
                 colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                 modifier = Modifier.clickable { book(screening) }.heightIn(min = 64.dp))
@@ -406,6 +432,25 @@ private fun EmptyState(icon: ImageVector, title: String, description: String, ac
         Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 8.dp))
         if (action != null) ProgramTextButton(onClick = onAction, modifier = Modifier.padding(top = 12.dp)) { Text(action) }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ScreeningLabels(labels: List<String>, modifier: Modifier = Modifier) {
+    if (labels.isEmpty()) return
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = modifier) {
+        labels.forEach { label ->
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = RoundedCornerShape(6.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                Text(label, style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
+            }
+        }
     }
 }
 

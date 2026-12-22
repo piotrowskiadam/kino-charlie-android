@@ -98,9 +98,13 @@ class CharlieParser {
                 thumbnailUrl = SourceLinks.cinema(row.selectFirst("img[src*=grafika/filmy/male]")?.absUrl("src").orEmpty()),
             )
             films[id] = film
-            screenings += Screening(id, date, time, room, booking,
-                row.select("span[title]").map { it.attr("title") }
-                    .filter { it in listOf("napisy", "dubbing", "lektor") }.distinct().joinToString(" · "))
+            val labels = element.closest("td")?.select("span[title]").orEmpty()
+                .map { it.text().trim().ifEmpty { it.attr("title").trim() } }
+                .map { it.replace(Regex("\\s+"), " ") }
+                .filter { it.isNotEmpty() && it.length <= 32 }
+                .distinct()
+                .joinToString(" · ")
+            screenings += Screening(id, date, time, room, booking, labels)
         }
         // A structural change must not silently replace a useful cache with an empty day.
         require(screenings.size >= structured.size) { "Some screenings could not be read" }

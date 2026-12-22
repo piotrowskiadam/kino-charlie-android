@@ -28,6 +28,7 @@ The user also approves https://bilety.charlie.pl/MSI/mvc/pl as a supplemental in
 
 - Native schedule browsing, date selection, film details, saved films and bottom navigation.
 - Room name is a primary screening-choice attribute: display it visibly with the available times on the schedule and saved-film list, in film details and before opening checkout. Equal times in different rooms remain distinct choices.
+- Screening labels published by the cinema (such as `digital`, `napisy`, `dubbing`) appear with each screening across the schedule, saved films, film details and checkout sheet without altering the monochrome/OLED design language.
 - Quiet background synchronization and local persistence, fetching up to 14 days ahead where the cinema publishes screenings.
 - Uniform poster presentation using the main cinema poster, then a ticketing-system image matched by exact event, date, time and title. Do not enlarge tiny legacy thumbnails. No third-party API credentials.
 - Filmweb link should identify whether it opens search rather than a verified film page.
@@ -40,7 +41,7 @@ The user also approves https://bilety.charlie.pl/MSI/mvc/pl as a supplemental in
 
 ## Evidence on Hand
 
-Public HTML captured on 2026-10-30 is retained in `app/src/test/resources/schedule-2026-10-30.html` and `app/src/test/resources/film-1787938780.html`. Release verification is recorded in `docs/QA.md`; documentation navigation and maintenance are in `docs/README.md`.
+Public HTML captured on 2026-10-30 and 2026-12-22 is retained in `app/src/test/resources/schedule-2026-10-30.html`, `app/src/test/resources/schedule-2026-12-22.html` and `app/src/test/resources/film-1787938780.html`. Release verification is recorded in `docs/QA.md`; documentation navigation and maintenance are in `docs/README.md`.
 
 ## Product Principles
 

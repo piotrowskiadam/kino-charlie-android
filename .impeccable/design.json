@@ -821,9 +821,9 @@
       "name": "Screening time",
       "kind": "button",
       "refersTo": "screening-button",
-      "description": "Exact screening selector under a visible room name, with room-aware accessible text. Illustrative native-to-web panel translation; see DESIGN.md.",
-      "html": "<div><p class=\"ds-room\">Sala Studyjna</p><button class=\"ds-time\" aria-label=\"18:15, sala Studyjna\">18:15</button></div>",
-      "css": ".ds-time{color:#000000;background:transparent;border:1px solid #000000;border-radius:10px;padding:8px 12px;min-height:48px;font:600 14px sans-serif}.ds-time:active{background:#F2DDE0}.ds-time:focus-visible,.ds-checkout:focus-visible,.ds-day:focus-visible,.ds-nav button:focus-visible{outline:2px solid #000000;outline-offset:3px}.ds-room{margin:8px 0 4px;color:#000000;font:600 14px sans-serif}"
+      "description": "Exact screening selector under a visible room name and optional shared screening labels, with room- and label-aware accessible text. Illustrative native-to-web panel translation; see DESIGN.md.",
+      "html": "<div><p class=\"ds-room\">Sala Studyjna</p><div class=\"ds-tags\"><span class=\"ds-tag\">digital</span><span class=\"ds-tag\">napisy</span></div><button class=\"ds-time\" aria-label=\"18:15, sala Studyjna, digital, napisy\">18:15</button></div>",
+      "css": ".ds-time{color:#000000;background:transparent;border:1px solid #000000;border-radius:10px;padding:8px 12px;min-height:48px;font:600 14px sans-serif}.ds-time:active{background:#F2DDE0}.ds-time:focus-visible,.ds-checkout:focus-visible,.ds-day:focus-visible,.ds-nav button:focus-visible{outline:2px solid #000000;outline-offset:3px}.ds-room{margin:8px 0 4px;color:#000000;font:600 14px sans-serif}.ds-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.ds-tag{background:#F5EFE6;color:#000000;border:1px solid #DCD0C7;border-radius:6px;padding:2px 8px;font:500 12px sans-serif}"
     },
     {
       "name": "Checkout",

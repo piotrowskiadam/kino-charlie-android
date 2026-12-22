@@ -65,4 +65,33 @@ class CharlieParserTest {
         assertTrue(screenings[1].bookingUrl.contains("event_id=97087&"))
         assertTrue(day.films.any { it.title == "Pieśni lasu" })
     }
+
+    @Test fun `screening labels include digital subtitles dubbing and other source badges`() {
+        val html = javaClass.getResource("/schedule-2026-12-22.html")!!.readText(charset("ISO-8859-2"))
+        val day = CharlieParser().parseDay(html, LocalDate.parse("2026-12-22"), 100L)
+        val duneId = day.films.single { it.title == "Diuna: Część trzecia" }.id
+        val duneScreenings = day.screenings.filter { it.filmId == duneId }
+        assertEquals(2, duneScreenings.size)
+        assertTrue(duneScreenings.all { it.labels == listOf("digital", "napisy") })
+        assertEquals("digital · napisy", duneScreenings.first().version)
+
+        val violettaId = day.films.single { it.title == "Violetta Villas" }.id
+        val violettaScreenings = day.screenings.filter { it.filmId == violettaId }
+        assertTrue(violettaScreenings.isNotEmpty())
+        assertTrue(violettaScreenings.all { it.labels == listOf("digital") })
+
+        val pikkuliId = day.films.single { it.title == "Pikkuli i Świąteczny Renifer" }.id
+        val pikkuliScreenings = day.screenings.filter { it.filmId == pikkuliId }
+        assertTrue(pikkuliScreenings.isNotEmpty())
+        assertTrue(pikkuliScreenings.all { it.labels == listOf("dubbing") })
+
+        val budapesztId = day.films.single { it.title == "Budapeszt 1957" }.id
+        val budapesztScreenings = day.screenings.filter { it.filmId == budapesztId }
+        assertTrue(budapesztScreenings.isNotEmpty())
+        assertTrue(budapesztScreenings.all { it.labels == listOf("napisy") })
+
+        val customHtml = html.replace("title=\"projekcja cyfrowa\"><b>digital</b>", "title=\"kopia 35mm\"><b>35mm</b>")
+        val customDay = CharlieParser().parseDay(customHtml, LocalDate.parse("2026-12-22"), 100L)
+        assertTrue(customDay.screenings.filter { it.filmId == violettaId }.all { it.labels == listOf("35mm") })
+    }
 }

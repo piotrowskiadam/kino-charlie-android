@@ -79,6 +79,7 @@ typography:
     fontWeight: 600
     lineHeight: 25sp
 rounded:
+  r6: 6dp
   r8: 8dp
   r10: 10dp
   r12: 12dp
@@ -97,6 +98,11 @@ components:
     textColor: '{colors.light-primary}'
     rounded: '{rounded.r10}'
     padding: 8dp 12dp
+  screening-label:
+    backgroundColor: '{colors.light-surface-container-low}'
+    textColor: '{colors.light-on-surface}'
+    rounded: '{rounded.r6}'
+    padding: 2dp 8dp
   date-selected:
     backgroundColor: '{colors.light-primary-container}'
     textColor: '{colors.light-on-primary-container}'
@@ -205,7 +211,7 @@ Posters use the 8dp corner token. Screening outlines use 10dp corners; date tile
 
 ### Buttons
 
-Screening times are outlined monochrome actions with a 1dp primary stroke, semibold Material labelLarge and the recorded screening padding/corner tokens. Each room's times sit under a visible “Sala <name>” label; the button's accessible name includes the time and room. A time opens a focused modal sheet; the row itself opens film details. Checkout is a full-width Material filled button with a confirmation icon and explicit Polish action, disabled when offline or without a permitted source URL. General external actions use Material buttons, outlined buttons or text buttons as implemented. Android supplies pressed, focus, ripple and disabled states; no custom hover animation is defined.
+Screening times are outlined monochrome actions with a 1dp primary stroke, semibold Material labelLarge and the recorded screening padding/corner tokens. Each room's times sit under a visible “Sala <name>” label; the button's accessible name includes the time, room and any screening labels. When all screenings in a room share the same source labels (such as `digital` or `napisy`), non-interactive monochrome tags (`ScreeningLabels`: `surfaceContainerLow` fill, `1dp` `outlineVariant` stroke, `6dp` corners, `labelMedium` text with `8dp × 2dp` padding and `6dp` FlowRow gaps) appear between the room name and the time buttons; if screenings in the same room differ in labels, each button renders its own labels as a secondary `labelMedium` line under the time. Film details and the checkout sheet reuse `ScreeningLabels` for each screening. A time opens a focused modal sheet; the row itself opens film details. Checkout is a full-width Material filled button with a confirmation icon and explicit Polish action, disabled when offline or without a permitted source URL. General external actions use Material buttons, outlined buttons or text buttons as implemented. Android supplies pressed, focus, ripple and disabled states; no custom hover animation is defined.
 
 The Kino “Odśwież teraz” and “Sprawdź aktualizacje” actions use ProgramOutlinedButton: a 1dp on-surface capsule border, 48dp minimum height, 18dp decorative Material icon and 8dp icon/label gap. Their text remains pure on-surface black/white. Disabled actions keep the same label and use outline-variant for the border; Material disabled semantics remain active. An 8dp top gap separates each action from supporting text. Filled download/install and text-only links retain their existing hierarchy.
 

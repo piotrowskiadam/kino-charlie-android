@@ -28,6 +28,8 @@ data class Screening(
     val version: String = "",
 ) {
     val key: String get() = "$date|$time|$filmId|$room"
+    val labels: List<String>
+        get() = version.split("·").map { it.trim() }.filter { it.isNotEmpty() }.distinct()
 }
 
 data class ScheduleDay(val date: LocalDate, val films: List<Film>, val screenings: List<Screening>, val fetchedAt: Long)
