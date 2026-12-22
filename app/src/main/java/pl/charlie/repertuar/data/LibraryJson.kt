@@ -16,6 +16,7 @@ object LibraryJson {
             put("description", film.description); put("detailsFetched", film.detailsFetched)
             put("thumbnail", film.thumbnailUrl)
             put("ticketPoster", film.ticketPosterUrl)
+            put("originalTitle", film.originalTitle)
         } }))
         put("days", JSONArray(library.days.values.map { day -> JSONObject().apply {
             put("date", day.date.toString()); put("fetchedAt", day.fetchedAt)
@@ -35,7 +36,7 @@ object LibraryJson {
                 film.optString("poster"), film.optString("genre"), film.optString("production"),
                 film.optInt("duration"), film.optString("director"), film.optString("description"),
                 film.optBoolean("detailsFetched"), film.optString("thumbnail"),
-                SourceLinks.poster(film.optString("ticketPoster")))
+                SourceLinks.poster(film.optString("ticketPoster")), film.optString("originalTitle"))
         }.associateBy { it.id }
         val days = root.getJSONArray("days").objects().map { day ->
             val date = LocalDate.parse(day.getString("date"))

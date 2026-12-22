@@ -94,4 +94,28 @@ class CharlieParserTest {
         val customDay = CharlieParser().parseDay(customHtml, LocalDate.parse("2026-12-22"), 100L)
         assertTrue(customDay.screenings.filter { it.filmId == violettaId }.all { it.labels == listOf("35mm") })
     }
+
+    @Test fun `ticket poster matches original title from schedule when MSI lists original title`() {
+        val parser = CharlieParser()
+        val day = parser.parseDay(javaClass.getResource("/schedule-2026-12-22.html")!!.readText(charset("ISO-8859-2")),
+            LocalDate.parse("2026-12-22"), 100L)
+        val msiHtml = javaClass.getResource("/ticket-posters-2026-12-22.html")!!.readText()
+        val budapeszt = day.films.single { it.title == "Budapeszt 1957" }
+        val zeroAd = day.films.single { it.title == "Narodzenie Króla. Zero A.D." }
+        val wicker = day.films.single { it.title == "Wiklinowy mąż" }
+        val detektywi = day.films.single { it.title == "Mali detektywi i tajemniczy prezent" }
+
+        assertEquals("Árva", budapeszt.originalTitle)
+        assertEquals("Zero A.D.", zeroAd.originalTitle)
+        assertEquals("Wicker", wicker.originalTitle)
+
+        val posters = parser.ticketPosters(msiHtml, day)
+        assertEquals("https://bilety.charlie.pl/MSI/ImageData.ashx?id=3170&mode=thumb", posters[budapeszt.id])
+        assertEquals("https://bilety.charlie.pl/MSI/ImageData.ashx?id=3154&mode=thumb", posters[zeroAd.id])
+        assertEquals("https://bilety.charlie.pl/MSI/ImageData.ashx?id=3174&mode=thumb", posters[wicker.id])
+        assertNull(posters[detektywi.id])
+
+        val mismatched = parser.ticketPosters(msiHtml.replace("&#193;rva", "Zupełnie inny film"), day)
+        assertNull(mismatched[budapeszt.id])
+    }
 }

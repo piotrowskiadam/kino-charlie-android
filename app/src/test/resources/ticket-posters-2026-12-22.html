@@ -1,0 +1,2212 @@
+
+
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="version" content="1.8.74.1 | 10.12.2026 23:00:37">
+    <meta name="format-detection" content="telephone=no">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+             <link rel="stylesheet" href="/MSI/Themes/light/Styles/global.min.css?v=110326103233"/>
+
+             <link rel="stylesheet" href="/MSI/Themes/light/Vendors/Styles/font-awesome.min.css?v=102026012828"/>
+         <link rel="stylesheet" href="/MSI/Themes/light/Vendors/Styles/jquery.fancybox.min.css?v=102026012828"/>
+
+            <script type="text/javascript" src="/MSI/Themes/light/Scripts/jquery-3.7.1.min.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/slick.min.js?v=102026012828"></script>
+
+             <script type="text/javascript" src="/MSI/Themes/light/Vendors/Scripts/handlebars.min-v4.7.7.js?v=102026012828"></script>
+         <script type="text/javascript" src="/MSI/Themes/light/Vendors/Scripts/jquery.fancybox.min.js?v=102026012828"></script>
+
+    <title>Lista wydarzeń: - Kino-Galeria Charlie</title>
+
+    <script>
+        var hostUrl = '/MSI/';
+        var currentLanguage = 'pl';
+        var newTabAnnouncement = 'otwiera sie w nowej karcie';
+    </script>
+    
+</head>
+
+<body>
+    
+    <div class="skip-links">
+        <a href="#main-content" class="show-on-focus js-skip-link">Przejdź do gł&#243;wnej treści</a>
+    </div>
+
+            <div id="preloader" class="preloader"></div>
+
+
+        <!-- Fixed navbar -->
+    <header class="navigation-bar" aria-label="Menu">
+        <div class="position-fixed">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-8 col-md-6 ">
+                        <a href="/MSI/" class="navigation-bar-logo">
+                            <img src="/MSI/Themes/light/images/logo.png" alt="Kino-Galeria Charlie" title="Kino-Galeria Charlie" class="navigation-bar-logo__image">
+                        </a>
+                    </div>
+                    <div class="col-4 col-md-6  navigation-bar-info justify-content-end">
+                        <app-header-menu class="order-12 order-lg-0">
+                            <nav class="navigation-bar-menu d-none d-lg-block" aria-label="Menu">
+                                <ul>
+                                                                                                                                            </ul>
+                            </nav>
+                            <button class="navigation-bar-menu__button js-mobile-menu-open d-block d-lg-none" type="button" aria-label="Menu">
+                                <svg-icon name="menu"></svg-icon>
+                            </button>
+                        </app-header-menu>
+                            <a href="/MSI/mvc/pl/Customer/Login?partnerMode=False" id="loginLink" class="navigation-bar-login" data-toggle="tooltip" data-tooltip-trigger="hover focus" title="Zaloguj" aria-label="Zaloguj">
+        <span class="user fas fa-user-alt"></span>
+    </a>
+                        <a href="/MSI/ShoppingCart.aspx" class="navigation-bar-shop" data-toggle="tooltip" data-tooltip-trigger="hover focus" title="Wyświetl koszyk" aria-label="Wyświetl koszyk" aria-haspopup="true" aria-expanded="false" aria-controls="shoppingCartPreview">
+                            <div class="navigation-bar-shop__basket">
+                            </div>
+                                <span class="cart fas fa-shopping-cart"></span>
+                        </a>
+                        <div class="shopping_cart_preview" id="shoppingCartPreview">
+                        </div>
+                        <div class="navigation-bar-switches d-md-flex d-none">
+                            <button class="js-change-fontsize" type="button" data-toggle="tooltip" data-tooltip-trigger="hover focus" title="Zmień rozmiar czcionki" aria-label="Zmień rozmiar czcionki">
+                                <span class="fontSize fas fa-text-height"></span>
+                            </button>
+                            <button class="js-change-contrast" type="button" data-toggle="tooltip" data-tooltip-trigger="hover focus" title="Zmień kontrast" aria-label="Zmień kontrast">
+                                <span class="contrast fas fa-adjust"></span>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <menu class="navigation-mobile js-mobile-menu d-flex d-lg-none m-0 p-5 align-items-center">
+        <button class="position-absolute navigation-mobile--close js-mobile-menu-close" type="button" aria-label="Zamknij Menu">
+            <svg-icon name="filterXClose"></svg-icon>
+        </button>
+        <nav class="navigation-mobile-menu" aria-label="Menu">
+            <ul>
+                    <li class="navigation-bar-menu__element navigation-bar-menu__element--active">
+                        <a href="/MSI/">
+                            <span>
+                                Zaplanuj wizytę
+                            </span>
+                        </a>
+                    </li>
+                
+
+            </ul>
+        </nav>
+        <div class="navigation-bar-switches mt-3 d-md-none d-flex row align-items-center justify-content-center text-center">
+            <div class="col-3 col-sm-2">
+                <button class="js-change-fontsize-mobile" type="button" data-toggle="tooltip" data-tooltip-trigger="hover focus" title="Zmień rozmiar czcionki" aria-label="Zmień rozmiar czcionki">
+                    <span class="fontSize fas fa-text-height"></span>
+                </button>
+            </div>
+            <div class="col-3 col-sm-2">
+                <button class="js-change-contrast-mobile" type="button" data-toggle="tooltip" data-tooltip-trigger="hover focus" title="Zmień kontrast" aria-label="Zmień kontrast">
+                    <span class="contrast fas fa-adjust"></span>
+                </button>
+            </div>
+        </div>
+    </menu>
+    <div class="shopping-cart-expired-modal modal fade" id="shoppingCartExpiredModal" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="shoppingCartExpiredModalTitle" aria-describedby="shoppingCartExpiredModalBody" aria-hidden="true" hidden>
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title" id="shoppingCartExpiredModalTitle">
+                        <span class="fa fa-warning"></span>Zakończył się czas koszyka!
+                    </div>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Zamknij" title="Zamknij">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div id="shoppingCartExpiredModalBody" class="modal-body">
+                    Czas na zrealizowanie zam&#243;wienia niestety dobiegł końca. Prosimy o ponowne wybranie bilet&#243;w i dodanie ich do koszyka.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="btnCloseModalCart" class="btn btn-warning" data-dismiss="modal">Zamknij</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        function closeShoppingCart() {
+            $(function () {
+                $.ajax({
+                    type: "POST",
+                    url: "../Ajax.aspx/CloseShoppingCart",
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        var names = response.d;
+                        window.location.reload();
+                    },
+                    error: function (response) {
+                        window.location.reload();
+                    }
+                });
+            });
+        };
+
+    </script>
+
+
+    <div id="body">
+
+        <input type="hidden" id="randomWindowName" value="58c28a5947754ef0b2b6302643713cd1" />
+        <input type="hidden" id="isNewSessionWindowName" value="True" />
+        <input type="hidden" id="sessionWindowName" value="58c28a5947754ef0b2b6302643713cd1" />
+        <input type="hidden" id="absoluteHomeUrl" value="/MSI/" />
+
+        <main id="main-content">
+            <div class="row">
+
+
+            </div>
+
+            
+
+
+
+<div class="row">
+    <div class="col-sm-12 no-gutter padding-0">
+        
+    <div class="movies-filters">
+        <div class="container movies-filters__bar">
+            <div class="row align-items-stretch">
+                <div class="col-xl-9 col-lg-9 col-9 col-md-9 js-slider-dates">
+                    <div class="container movies-filters__dates">
+                        <ul class="movies-filters__dates__list row flex-nowrap w-100">
+                                    <li class="js-filters-dates__22.12.2026 00:00:00 movies-filters__dates__list__date">
+                                        <a href="/MSI/mvc/pl?sort=Name&amp;date=2026-12-22&amp;datestart=0" class=" active" aria-label="wtorek 22 grudnia 2026" title="wtorek 22 grudnia 2026">
+                                                <div aria-hidden="true">
+                                                    <span class="d-none d-lg-inline daynumbertop  active">wtorek</span>
+                                                </div>
+                                                <div aria-hidden="true">
+                                                    <span class="daynumber  active">22</span>
+                                                    <sup class="sup  active" style="top: 0 !important">gru</sup>
+                                                </div>
+                                            <div aria-hidden="true">
+                                                <span class="d-none d-lg-inline yearnumber  active">2026</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="js-filters-dates__23.12.2026 00:00:00 movies-filters__dates__list__date">
+                                        <a href="/MSI/mvc/pl?sort=Name&amp;date=2026-12-23&amp;datestart=0" class="" aria-label="środa 23 grudnia 2026" title="środa 23 grudnia 2026">
+                                                <div aria-hidden="true">
+                                                    <span class="d-none d-lg-inline daynumbertop ">środa</span>
+                                                </div>
+                                                <div aria-hidden="true">
+                                                    <span class="daynumber ">23</span>
+                                                    <sup class="sup " style="top: 0 !important">gru</sup>
+                                                </div>
+                                            <div aria-hidden="true">
+                                                <span class="d-none d-lg-inline yearnumber ">2026</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="js-filters-dates__25.12.2026 00:00:00 movies-filters__dates__list__date">
+                                        <a href="/MSI/mvc/pl?sort=Name&amp;date=2026-12-25&amp;datestart=0" class="" aria-label="piątek 25 grudnia 2026" title="piątek 25 grudnia 2026">
+                                                <div aria-hidden="true">
+                                                    <span class="d-none d-lg-inline daynumbertop ">piątek</span>
+                                                </div>
+                                                <div aria-hidden="true">
+                                                    <span class="daynumber ">25</span>
+                                                    <sup class="sup " style="top: 0 !important">gru</sup>
+                                                </div>
+                                            <div aria-hidden="true">
+                                                <span class="d-none d-lg-inline yearnumber ">2026</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="js-filters-dates__26.12.2026 00:00:00 movies-filters__dates__list__date">
+                                        <a href="/MSI/mvc/pl?sort=Name&amp;date=2026-12-26&amp;datestart=0" class="" aria-label="sobota 26 grudnia 2026" title="sobota 26 grudnia 2026">
+                                                <div aria-hidden="true">
+                                                    <span class="d-none d-lg-inline daynumbertop ">sobota</span>
+                                                </div>
+                                                <div aria-hidden="true">
+                                                    <span class="daynumber ">26</span>
+                                                    <sup class="sup " style="top: 0 !important">gru</sup>
+                                                </div>
+                                            <div aria-hidden="true">
+                                                <span class="d-none d-lg-inline yearnumber ">2026</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="js-filters-dates__27.12.2026 00:00:00 movies-filters__dates__list__date">
+                                        <a href="/MSI/mvc/pl?sort=Name&amp;date=2026-12-27&amp;datestart=0" class="" aria-label="niedziela 27 grudnia 2026" title="niedziela 27 grudnia 2026">
+                                                <div aria-hidden="true">
+                                                    <span class="d-none d-lg-inline daynumbertop ">niedziela</span>
+                                                </div>
+                                                <div aria-hidden="true">
+                                                    <span class="daynumber ">27</span>
+                                                    <sup class="sup " style="top: 0 !important">gru</sup>
+                                                </div>
+                                            <div aria-hidden="true">
+                                                <span class="d-none d-lg-inline yearnumber ">2026</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="js-filters-dates__31.12.2026 00:00:00 movies-filters__dates__list__date">
+                                        <a href="/MSI/mvc/pl?sort=Name&amp;date=2026-12-31&amp;datestart=0" class="" aria-label="czwartek 31 grudnia 2026" title="czwartek 31 grudnia 2026">
+                                                <div aria-hidden="true">
+                                                    <span class="d-none d-lg-inline daynumbertop ">czwartek</span>
+                                                </div>
+                                                <div aria-hidden="true">
+                                                    <span class="daynumber ">31</span>
+                                                    <sup class="sup " style="top: 0 !important">gru</sup>
+                                                </div>
+                                            <div aria-hidden="true">
+                                                <span class="d-none d-lg-inline yearnumber ">2026</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="js-filters-dates__1.01.2027 00:00:00 movies-filters__dates__list__date">
+                                        <a href="/MSI/mvc/pl?sort=Name&amp;date=2027-01-01&amp;datestart=0" class="" aria-label="piątek 1 stycznia 2027" title="piątek 1 stycznia 2027">
+                                                <div aria-hidden="true">
+                                                    <span class="d-none d-lg-inline daynumbertop ">piątek</span>
+                                                </div>
+                                                <div aria-hidden="true">
+                                                    <span class="daynumber ">01</span>
+                                                    <sup class="sup " style="top: 0 !important">sty</sup>
+                                                </div>
+                                            <div aria-hidden="true">
+                                                <span class="d-none d-lg-inline yearnumber ">2027</span>
+                                            </div>
+                                        </a>
+                                    </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-3 col-md-3">
+                    <div class="d-flex align-items-stretch justify-content-end movies-filters__buttons">
+                            <div class="">
+                                <div class="movies-filters__calendar" id="datePickerMovieFilters">
+                                    <button class="movies-filters__button justify-content-start justify-content-md-center pr-lg-3 js-calendar-button" type="button" data-target="#datePickerMovieFilters" data-toggle="datetimepicker" aria-haspopup="dialog" aria-expanded="false">
+                                        <span class="fas fa-calendar-alt mr-1"></span>
+                                        <span class="d-none d-lg-block movies-filters__button__label">KALENDARZ</span>
+                                    </button>
+                                </div>
+                            </div>
+                        <div class="movies-filters__filters">
+                            <button class="movies-filters__button justify-content-start justify-content-md-center pr-lg-3 js-filters-button" type="button" aria-expanded="false" aria-controls="repertoireFiltersPanel">
+                                <span class="fas fa-filter mr-1"></span>
+                                <span class="d-none d-lg-block">Filtry</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-max-width">
+        <div class="position-relative">
+<div class="movies-filters--opened position-absolute w-100">
+    <div class="row">
+        <div class="container">
+            <div class="col-12 position-relative flex-wrap js-filters d-none" id="repertoireFiltersPanel">
+                <button class="position-absolute movies-filters--close offset-11 mt-3 mt-md-5 js-filters-close" type="button" aria-label="Zamknij Filtry" aria-controls="repertoireFiltersPanel" style="z-index:300;">
+                    <svg-icon name="filterXClose"></svg-icon>
+                </button>
+                    <div class="p-3 col-12 col-md-6 col-lg-4 col-xl-3 p-md-5  categories filter-container">
+                        <p><strong> Darmowe/Płatne:</strong></p>
+                        <ul>
+                                <li>
+                                    <button class="js-filter row w-100 js-filter-selection"  filter-type="free-event-filter" filter-value="1" filter-name="Darmowe">
+                                            <svg-icon name="filterDot" class=""></svg-icon>Darmowe
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="js-filter row w-100 js-filter-selection"  filter-type="free-event-filter" filter-value="0" filter-name="Płatne">
+                                            <svg-icon name="filterDot" class=""></svg-icon>Płatne
+                                    </button>
+                                </li>
+                        </ul>
+                    </div>
+                <div class="p-3 p-md-5 col-12 col-md-6 col-lg-4 col-xl-3 categories filter-container">
+
+                    <p><strong>Lokalizacja: </strong></p>
+                    <ul>
+                    </ul>
+                </div>
+                <div class="p-3 p-md-5 col-12 col-md-6 col-lg-4 col-xl-3 categories filter-container">
+
+                    <p><strong> Podkategoria: </strong></p>
+                    <ul>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="16" filter-name="dramat, biograficzny">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    dramat, biograficzny
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="17" filter-name="komedia">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    komedia
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="119" filter-name="Sci-Fi">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    Sci-Fi
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="6" filter-name="thriller">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    thriller
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="5" filter-name="dramat">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    dramat
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="168" filter-name="kostiumowy, romans">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    kostiumowy, romans
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="10" filter-name="familijny">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    familijny
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="9" filter-name="dokumentalny">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    dokumentalny
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="55" filter-name="animacja, familijny">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    animacja, familijny
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="118" filter-name="romans, dramat">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    romans, dramat
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="18" filter-name="dramat, komedia">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    dramat, komedia
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="35" filter-name="biograficzny">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    biograficzny
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="38" filter-name="komedia romantyczna">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    komedia romantyczna
+                                </button>
+                            </li>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=event-details-type-filter filter-type="event-details-type-filter" filter-value="187" filter-name="religijny ">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    religijny 
+                                </button>
+                            </li>
+                    </ul>
+                </div>
+                <div class="p-3 p-md-5 col-12 col-md-6 col-lg-4 col-xl-3 categories filter-container">
+
+                    <p><strong>Odbiorca</strong></p>
+                    <ul>
+                            <li>
+                                <button class="js-filter row w-100 js-filter-selection" category-filter=age-group-filter filter-type="age-group-filter" filter-value="10" filter-name="bez ograniczeń">
+                                    <svg-icon name="filterDot" class=""></svg-icon>
+                                    bez ograniczeń
+                                </button>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div>
+        <div class="movies-selected">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 movies-selected__filters">
+                        <ul class="js-filters-selected">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <template id="js-filters-selected-template">
+            <li>
+                <button>
+                    <span>{{name}}</span>
+                    <svg-icon name="filterX"></svg-icon>
+                </button>
+            </li>
+        </template>
+
+    </div>
+
+    </div>
+</div>
+<div class="repertoire main-container container-max-width">
+    <div class="wrapper">
+        <div class="container" style="display:flex; flex-direction:column;">
+            <h1 class="sr-only">Lista wydarzeń:</h1>
+            <div class="float-right">
+                
+        <div class="dropdown sorting-buttons float-right btn">
+            <button class="btn dropdown-toggle event-sort-btn" type="button" id="dropdownSort" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fas fa-exchange-alt fa-rotate-90">  </i>
+                Sortuj
+            </button>
+
+            <div class="dropdown-menu dropdown-menu-sort" aria-labelledby="dropdownSort">
+                    <a href="?sort=Name&amp;date=2026-12-22&amp;datestart=0"
+                       class="dropdown-item"
+                       style="font-size: 1rem">
+                        Tytuły rosnąco
+                    </a>
+                    <a href="?sort=NameDesc&amp;date=2026-12-22&amp;datestart=0"
+                       class="dropdown-item"
+                       style="font-size: 1rem">
+                        Tytuły malejąco
+                    </a>
+                    <a href="?sort=Date&amp;date=2026-12-22&amp;datestart=0"
+                       class="dropdown-item"
+                       style="font-size: 1rem">
+                        Data/godzina
+                    </a>
+            </div>
+        </div>
+
+            </div>
+
+
+
+    <div class="col-10">
+        <div class="row">
+            <div class="col-10">
+                <h2 class="movie-section">wtorek, 22 grudnia</h2>
+            </div>
+        </div>
+    </div>
+
+<div class="movie-list">
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3129')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia &#193;rva" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia &#193;rva" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3170&mode=thumb" alt="&#193;rva">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="&#193;rva">&#193;rva</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                            <li>wersja:  NAP  </li>
+                        <li>czas: 132 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3129')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia &#193;rva" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia &#193;rva" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3129)" event-filter="99837" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99837&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99837" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;&amp;#193;rva&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="&#193;rva, termin: wtorek 22 grudnia 2026, 14:00. Kliknij aby kupić lub zarezerwować bilet.">
+14:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3129">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3129)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99837&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99837" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;&amp;#193;rva&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="&#193;rva, termin: wtorek 22 grudnia 2026, 14:00. Kliknij aby kupić lub zarezerwować bilet.">
+14:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3129">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('2948')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Camino dla opornych" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Camino dla opornych" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3045&mode=thumb" alt="Camino dla opornych">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Camino dla opornych">Camino dla opornych</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 113 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('2948')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Camino dla opornych" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Camino dla opornych" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse2948)" event-filter="99833" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99833&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99833" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Camino dla opornych&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Camino dla opornych, termin: wtorek 22 grudnia 2026, 14:00. Kliknij aby kupić lub zarezerwować bilet.">
+14:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse2948">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse2948)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99833&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99833" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Camino dla opornych&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Camino dla opornych, termin: wtorek 22 grudnia 2026, 14:00. Kliknij aby kupić lub zarezerwować bilet.">
+14:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse2948">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3149')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Diuna: Część trzecia" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Diuna: Część trzecia" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3186&mode=thumb" alt="Diuna: Część trzecia">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Diuna: Część trzecia">Diuna: Część trzecia</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 150 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3149')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Diuna: Część trzecia" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Diuna: Część trzecia" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3149)" event-filter="99860" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99860&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99860" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Diuna: Część trzecia&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Diuna: Część trzecia, termin: wtorek 22 grudnia 2026, 16:50. Kliknij aby kupić lub zarezerwować bilet.">
+16:50    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesCollapse3149)" event-filter="99861" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99861&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99861" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Diuna: Część trzecia&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Diuna: Część trzecia, termin: wtorek 22 grudnia 2026, 19:45. Kliknij aby kupić lub zarezerwować bilet.">
+19:45    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3149">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3149)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99860&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99860" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Diuna: Część trzecia&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Diuna: Część trzecia, termin: wtorek 22 grudnia 2026, 16:50. Kliknij aby kupić lub zarezerwować bilet.">
+16:50    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesMobileCollapse3149)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99861&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99861" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Diuna: Część trzecia&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Diuna: Część trzecia, termin: wtorek 22 grudnia 2026, 19:45. Kliknij aby kupić lub zarezerwować bilet.">
+19:45    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3149">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3127')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Drakula" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Drakula" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3168&mode=thumb" alt="Drakula">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Drakula">Drakula</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 170 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3127')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Drakula" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Drakula" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3127)" event-filter="99834" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99834&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99834" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Drakula&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Drakula, termin: wtorek 22 grudnia 2026, 19:30. Kliknij aby kupić lub zarezerwować bilet.">
+19:30    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3127">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3127)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99834&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99834" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Drakula&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Drakula, termin: wtorek 22 grudnia 2026, 19:30. Kliknij aby kupić lub zarezerwować bilet.">
+19:30    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3127">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('2965')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Dziki koń dziewięć" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Dziki koń dziewięć" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=2993&mode=thumb" alt="Dziki koń dziewięć">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Dziki koń dziewięć">Dziki koń dziewięć</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 127 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('2965')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Dziki koń dziewięć" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Dziki koń dziewięć" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse2965)" event-filter="99934" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99934&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99934" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Dziki koń dziewięć&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Dziki koń dziewięć, termin: wtorek 22 grudnia 2026, 14:20. Kliknij aby kupić lub zarezerwować bilet.">
+14:20    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesCollapse2965)" event-filter="99924" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99924&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99924" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Dziki koń dziewięć&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Dziki koń dziewięć, termin: wtorek 22 grudnia 2026, 17:10. Kliknij aby kupić lub zarezerwować bilet.">
+17:10    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesCollapse2965)" event-filter="99927" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99927&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99927" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Dziki koń dziewięć&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Dziki koń dziewięć, termin: wtorek 22 grudnia 2026, 19:40. Kliknij aby kupić lub zarezerwować bilet.">
+19:40    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse2965">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse2965)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99934&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99934" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Dziki koń dziewięć&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Dziki koń dziewięć, termin: wtorek 22 grudnia 2026, 14:20. Kliknij aby kupić lub zarezerwować bilet.">
+14:20    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesMobileCollapse2965)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99924&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99924" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Dziki koń dziewięć&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Dziki koń dziewięć, termin: wtorek 22 grudnia 2026, 17:10. Kliknij aby kupić lub zarezerwować bilet.">
+17:10    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesMobileCollapse2965)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99927&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99927" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Dziki koń dziewięć&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Dziki koń dziewięć, termin: wtorek 22 grudnia 2026, 19:40. Kliknij aby kupić lub zarezerwować bilet.">
+19:40    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse2965">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3006')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Jestem Rocky" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Jestem Rocky" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3043&mode=thumb" alt="Jestem Rocky">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Jestem Rocky">Jestem Rocky</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 128 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3006')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Jestem Rocky" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Jestem Rocky" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3006)" event-filter="99886" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99886&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99886" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Jestem Rocky&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Jestem Rocky, termin: wtorek 22 grudnia 2026, 17:00. Kliknij aby kupić lub zarezerwować bilet.">
+17:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3006">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3006)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99886&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99886" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Jestem Rocky&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Jestem Rocky, termin: wtorek 22 grudnia 2026, 17:00. Kliknij aby kupić lub zarezerwować bilet.">
+17:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3006">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('2952')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Lalka" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Lalka" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=2980&mode=thumb" alt="Lalka">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Lalka">Lalka</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 166 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('2952')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Lalka" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Lalka" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse2952)" event-filter="99897" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99897&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99897" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Lalka&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Lalka, termin: wtorek 22 grudnia 2026, 14:05. Kliknij aby kupić lub zarezerwować bilet.">
+14:05    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse2952">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse2952)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99897&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99897" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Lalka&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Lalka, termin: wtorek 22 grudnia 2026, 14:05. Kliknij aby kupić lub zarezerwować bilet.">
+14:05    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse2952">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3147')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Mali detektywi i Tajemniczy prezent" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Mali detektywi i Tajemniczy prezent" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/Themes/light/images/placeholder-kino.png" alt="Mali detektywi i Tajemniczy prezent">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Mali detektywi i Tajemniczy prezent">Mali detektywi i Tajemniczy prezent</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 76 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3147')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Mali detektywi i Tajemniczy prezent" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Mali detektywi i Tajemniczy prezent" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3147)" event-filter="99831" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99831&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99831" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Mali detektywi i Tajemniczy prezent&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Mali detektywi i Tajemniczy prezent, termin: wtorek 22 grudnia 2026, 18:05. Kliknij aby kupić lub zarezerwować bilet.">
+18:05    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3147">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3147)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99831&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99831" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Mali detektywi i Tajemniczy prezent&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Mali detektywi i Tajemniczy prezent, termin: wtorek 22 grudnia 2026, 18:05. Kliknij aby kupić lub zarezerwować bilet.">
+18:05    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3147">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3055')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Najlepsza owsianka na świecie" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Najlepsza owsianka na świecie" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3095&mode=thumb" alt="Najlepsza owsianka na świecie">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Najlepsza owsianka na świecie">Najlepsza owsianka na świecie</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 75 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3055')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Najlepsza owsianka na świecie" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Najlepsza owsianka na świecie" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3055)" event-filter="99885" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99885&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99885" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Najlepsza owsianka na świecie&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Najlepsza owsianka na świecie, termin: wtorek 22 grudnia 2026, 15:25. Kliknij aby kupić lub zarezerwować bilet.">
+15:25    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesCollapse3055)" event-filter="99873" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99873&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99873" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Najlepsza owsianka na świecie&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Najlepsza owsianka na świecie, termin: wtorek 22 grudnia 2026, 17:40. Kliknij aby kupić lub zarezerwować bilet.">
+17:40    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3055">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3055)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99885&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99885" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Najlepsza owsianka na świecie&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Najlepsza owsianka na świecie, termin: wtorek 22 grudnia 2026, 15:25. Kliknij aby kupić lub zarezerwować bilet.">
+15:25    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesMobileCollapse3055)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99873&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99873" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Najlepsza owsianka na świecie&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Najlepsza owsianka na świecie, termin: wtorek 22 grudnia 2026, 17:40. Kliknij aby kupić lub zarezerwować bilet.">
+17:40    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3055">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3074')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Nasza rewolucja" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Nasza rewolucja" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3121&mode=thumb" alt="Nasza rewolucja">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Nasza rewolucja">Nasza rewolucja</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 125 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3074')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Nasza rewolucja" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Nasza rewolucja" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3074)" event-filter="99912" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99912&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99912" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Nasza rewolucja&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Nasza rewolucja, termin: wtorek 22 grudnia 2026, 17:20. Kliknij aby kupić lub zarezerwować bilet.">
+17:20    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3074">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3074)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99912&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99912" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Nasza rewolucja&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Nasza rewolucja, termin: wtorek 22 grudnia 2026, 17:20. Kliknij aby kupić lub zarezerwować bilet.">
+17:20    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3074">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3113')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Odwilż" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Odwilż" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3193&mode=thumb" alt="Odwilż">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Odwilż">Odwilż</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                            <li>wersja:  NAP  </li>
+                        <li>czas: 108 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3113')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Odwilż" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Odwilż" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3113)" event-filter="99832" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99832&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99832" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Odwilż&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Odwilż, termin: wtorek 22 grudnia 2026, 16:00. Kliknij aby kupić lub zarezerwować bilet.">
+16:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3113">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3113)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99832&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99832" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Odwilż&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Odwilż, termin: wtorek 22 grudnia 2026, 16:00. Kliknij aby kupić lub zarezerwować bilet.">
+16:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3113">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3124')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Pikkuli i Świąteczny Renifer" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Pikkuli i Świąteczny Renifer" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3163&mode=thumb" alt="Pikkuli i Świąteczny Renifer">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Pikkuli i Świąteczny Renifer">Pikkuli i Świąteczny Renifer</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 75 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3124')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Pikkuli i Świąteczny Renifer" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Pikkuli i Świąteczny Renifer" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3124)" event-filter="99836" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99836&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99836" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Pikkuli i Świąteczny Renifer&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Pikkuli i Świąteczny Renifer, termin: wtorek 22 grudnia 2026, 16:35. Kliknij aby kupić lub zarezerwować bilet.">
+16:35    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3124">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3124)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99836&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99836" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Pikkuli i Świąteczny Renifer&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Pikkuli i Świąteczny Renifer, termin: wtorek 22 grudnia 2026, 16:35. Kliknij aby kupić lub zarezerwować bilet.">
+16:35    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3124">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('2808')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Razem czy osobno" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Razem czy osobno" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=2855&mode=thumb" alt="Razem czy osobno">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Razem czy osobno">Razem czy osobno</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 108 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('2808')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Razem czy osobno" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Razem czy osobno" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse2808)" event-filter="99838" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99838&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99838" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Razem czy osobno&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Razem czy osobno, termin: wtorek 22 grudnia 2026, 18:00. Kliknij aby kupić lub zarezerwować bilet.">
+18:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse2808">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse2808)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99838&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99838" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Razem czy osobno&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Razem czy osobno, termin: wtorek 22 grudnia 2026, 18:00. Kliknij aby kupić lub zarezerwować bilet.">
+18:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse2808">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3114')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Sekrety i kłamstwa" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Sekrety i kłamstwa" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3156&mode=thumb" alt="Sekrety i kłamstwa">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Sekrety i kłamstwa">Sekrety i kłamstwa</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                            <li>wersja:  NAP  </li>
+                        <li>czas: 142 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3114')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Sekrety i kłamstwa" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Sekrety i kłamstwa" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3114)" event-filter="99935" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99935&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99935" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Sekrety i kłamstwa&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Sekrety i kłamstwa, termin: wtorek 22 grudnia 2026, 19:20. Kliknij aby kupić lub zarezerwować bilet.">
+19:20    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3114">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3114)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99935&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99935" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Sekrety i kłamstwa&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Sekrety i kłamstwa, termin: wtorek 22 grudnia 2026, 19:20. Kliknij aby kupić lub zarezerwować bilet.">
+19:20    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3114">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3142')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Śmiertelnie proste" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Śmiertelnie proste" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3181&mode=thumb" alt="Śmiertelnie proste">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Śmiertelnie proste">Śmiertelnie proste</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 99 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3142')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Śmiertelnie proste" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Śmiertelnie proste" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3142)" event-filter="99835" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99835&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99835" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Śmiertelnie proste&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Śmiertelnie proste, termin: wtorek 22 grudnia 2026, 20:20. Kliknij aby kupić lub zarezerwować bilet.">
+20:20    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3142">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3142)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99835&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99835" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Śmiertelnie proste&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Śmiertelnie proste, termin: wtorek 22 grudnia 2026, 20:20. Kliknij aby kupić lub zarezerwować bilet.">
+20:20    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3142">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3073')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Violetta Villas" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Violetta Villas" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3119&mode=thumb" alt="Violetta Villas">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Violetta Villas">Violetta Villas</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 134 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3073')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Violetta Villas" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Violetta Villas" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3073)" event-filter="99870" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99870&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99870" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Violetta Villas&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Violetta Villas, termin: wtorek 22 grudnia 2026, 15:00. Kliknij aby kupić lub zarezerwować bilet.">
+15:00    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesCollapse3073)" event-filter="99899" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99899&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99899" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Violetta Villas&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Violetta Villas, termin: wtorek 22 grudnia 2026, 17:10. Kliknij aby kupić lub zarezerwować bilet.">
+17:10    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesCollapse3073)" event-filter="99900" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99900&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99900" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Violetta Villas&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Violetta Villas, termin: wtorek 22 grudnia 2026, 19:40. Kliknij aby kupić lub zarezerwować bilet.">
+19:40    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3073">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3073)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99870&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99870" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Violetta Villas&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Violetta Villas, termin: wtorek 22 grudnia 2026, 15:00. Kliknij aby kupić lub zarezerwować bilet.">
+15:00    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesMobileCollapse3073)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99899&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99899" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Violetta Villas&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Violetta Villas, termin: wtorek 22 grudnia 2026, 17:10. Kliknij aby kupić lub zarezerwować bilet.">
+17:10    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesMobileCollapse3073)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99900&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99900" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Violetta Villas&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Violetta Villas, termin: wtorek 22 grudnia 2026, 19:40. Kliknij aby kupić lub zarezerwować bilet.">
+19:40    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3073">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3133')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Wicker" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Wicker" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3174&mode=thumb" alt="Wicker">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Wicker">Wicker</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                            <li>wersja:  NAP  </li>
+                        <li>czas: 105 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3133')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Wicker" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Wicker" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3133)" event-filter="99926" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99926&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99926" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Wicker&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Wicker, termin: wtorek 22 grudnia 2026, 15:00. Kliknij aby kupić lub zarezerwować bilet.">
+15:00    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesCollapse3133)" event-filter="99914" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99914&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99914" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Wicker&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Wicker, termin: wtorek 22 grudnia 2026, 19:50. Kliknij aby kupić lub zarezerwować bilet.">
+19:50    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3133">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3133)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99926&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99926" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Wicker&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Wicker, termin: wtorek 22 grudnia 2026, 15:00. Kliknij aby kupić lub zarezerwować bilet.">
+15:00    </a>
+
+                                                </li>
+                                                <li onclick="showContentButtons(moviesMobileCollapse3133)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99914&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99914" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Wicker&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Wicker, termin: wtorek 22 grudnia 2026, 19:50. Kliknij aby kupić lub zarezerwować bilet.">
+19:50    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3133">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3112')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Zero A.D." title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Zero A.D." data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3154&mode=thumb" alt="Zero A.D.">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Zero A.D.">Zero A.D.</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                            <li>wersja:  PL  </li>
+                        <li>czas: 115 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3112')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Zero A.D." title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Zero A.D." data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3112)" event-filter="99911" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99911&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99911" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Zero A.D.&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Zero A.D., termin: wtorek 22 grudnia 2026, 15:00. Kliknij aby kupić lub zarezerwować bilet.">
+15:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3112">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3112)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99911&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99911" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Zero A.D.&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Zero A.D., termin: wtorek 22 grudnia 2026, 15:00. Kliknij aby kupić lub zarezerwować bilet.">
+15:00    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3112">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="movies-movie col-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="js-event-details-filter row movies-movie__single js-event">
+                <div class="movies-movie__single__tags">
+                </div>
+                    <div class="col-12">
+                        <div class="movies-movie__single__poster">
+                                <button type="button" class="movies-movie__single__poster-button" onclick="showEventDetails('3058')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Zobaczysz wszystko" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Zobaczysz wszystko" data-toggle="tooltip" data-tooltip-trigger="hover focus" style="padding:0;border:0;background:none;width:100%;">
+                                    <img src="/MSI/ImageData.ashx?id=3098&mode=thumb" alt="Zobaczysz wszystko">
+                                </button>
+                        </div>
+                    </div>
+                <div class="col-12 movies-movie__single__info">
+                    <h3 class="movies-movie__single__title" title="Zobaczysz wszystko">Zobaczysz wszystko</h3>
+                    <ul class="movies-movie__single__moreinfo">
+                        <li>czas: 174 min.</li>
+                    </ul>
+                    <div class="movies-movie__single__description js-movie-description">
+                        <button type="button" class="more js-more-info" onclick="showEventDetails('3058')" aria-label="Przejdź do szczeg&#243;ł&#243;w wydarzenia Zobaczysz wszystko" title="Przejdź do szczeg&#243;ł&#243;w wydarzenia Zobaczysz wszystko" data-toggle="tooltip" data-tooltip-trigger="hover focus">
+                            <span class="more-text-more">Więcej <i class="fas fa-caret-right" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-none d-md-block d-lg-flex">
+                        <div class=" d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesCollapse3058)" event-filter="99887" class="js-event-filter ">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99887&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99887" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Zobaczysz wszystko&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Zobaczysz wszystko, termin: wtorek 22 grudnia 2026, 19:30. Kliknij aby kupić lub zarezerwować bilet.">
+19:30    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesCollapse3058">
+                                    <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                        Rezerwuj
+                                    </button>
+                                    <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                        Kup bilet
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <div class="movies-movie__single__options js-movie-single-reservoir-options d-block d-lg-flex">
+                        <div class="d-flex movies-movie__single__options__hcontainer">
+                            <ul class="movies-movie__single__options__hours d-flex js-event-hours">
+                                                <li onclick="showContentButtons(moviesMobileCollapse3058)">
+                                                    
+
+    <a href="/MSI/Default.aspx?event_id=99887&amp;typetran=1&amp;returnlink=%7e%2fmvc%2fpl%3fsort%3dName%26date%3d2026-12-22" class="js-link-popup js-repo-popup" data-event="99887" data-toggle="tooltip" data-html="true" data-original-title="&lt;strong&gt;Zobaczysz wszystko&lt;/strong&gt;&lt;br&gt;Kliknij aby kupić lub zarezerwować bilet." aria-label="Zobaczysz wszystko, termin: wtorek 22 grudnia 2026, 19:30. Kliknij aby kupić lub zarezerwować bilet.">
+19:30    </a>
+
+                                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="movies-movie__single__options__reservations collapse" id="moviesMobileCollapse3058">
+                                <button class="js-reservation-button movies-movie__single__options__reservation invisible">
+                                    Rezerwuj
+                                </button>
+                            <button class="js-buyticket-button movies-movie__single__options__buyticket disabled">
+                                Kup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+
+
+            <div class="modal fade" id="eventDetailsModal" tabindex="-1" aria-labelledby="modalEventTitle" aria-describedby="eventDetailsModalBody">
+    <div class="modal-dialog modal-dialog-centered event-details">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Zamknij">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div id="eventDetailsModalBody" class="modal-body">
+                <div class="container">
+                    <div class="row">
+                        <div class="poster col-12 col-md-4 col-lg-3 mb-3 mb-md-0">
+                            <div class="modalEventPoster text-center">
+                                <img id="modalEventPoster" src="" alt="" />
+                            </div>
+                            <p class="modalEventYtLink mt-3 mb-0 font-weight-bold text-uppercase d-flex justify-content-center align-items-center">
+                                <a id="modalEventYtLink" class="d-flex justify-content-center align-items-center" href="" target="_blank" rel="noopener noreferrer" aria-label="Zobacz zwiastun:">
+                                    <span>Zobacz zwiastun:</span>
+                                    <i class="fa fa-play-circle ml-2" aria-hidden="true"></i>
+                                </a>
+                            </p>
+                        </div>
+                        <div class="details col-12 col-md-8 col-lg-9">
+                            <div id="modalEventTitle" class="modal-title modalEventTitle"></div>
+                            <div class="row mt-3 mb-4">
+                                <div class="modalEventPremiere col-12 col-md-6 mb-2 mb-md-0 d-flex align-items-center">
+                                    <div>
+                                        <i class="fa fa-calendar-alt" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="pl-2 font-weight-bold">
+                                        <p class="text-uppercase m-0">Data premiery:</p>
+                                        <p id="modalEventPremiere" class="m-0"></p>
+                                    </div>
+                                </div>
+                                <div class="modalEventLength col-12 col-md-6 d-flex align-items-center">
+                                    <div>
+                                        <i class="fa fa-clock" aria-hidden="true"></i>
+                                    </div>
+                                    <div class="pl-2 font-weight-bold">
+                                        <p class="text-uppercase m-0">Czas trwania:</p>
+                                        <p id="modalEventLength" class="m-0"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="modalEventDescription"><span id="modalEventDescription"></span></p>
+                            <p class="modalEventType mb-0">Gatunek: <strong id="modalEventType"></strong></p>
+                            <p class="modalEventAgeCategory mb-0">Ograniczenia wiekowe: <span id="modalEventAgeCategory"></span></p>
+                            <p class="modalEventAdditionalInfo mb-0">Wersja: <span id="modalEventAdditionalInfo"></span></p>
+                            <p class="modalEventWwwLink mb-0">Strona www: <strong><a id="modalEventWwwLink" href="" target="_blank" rel="noopener noreferrer" aria-label="Strona www:"></a></strong></p>
+                            <div class="col-xs-12 event-gallery-background" id="modalEventImageGallery">
+                                <h2 class=""><span class="fa fa-camera" aria-hidden="true"></span> Galeria</h2>
+                                <div id="modalEventImageGalleryItems" style="display: flex; flex-wrap: wrap;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-warning" data-dismiss="modal">Zamknij</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', function () {
+        localStorage.removeItem('carouselIndex');
+    });
+</script>
+
+
+            <div class="row">
+            </div>
+        </main>
+    </div>
+
+    
+<footer class="footer"><div class="container"><div class="row"><div class="col-12 col-md-4 col-lg-4 col-xl-4"><section id="cms" class="hidden" data-document-link-suffix=" (plik dokumentu)" data-new-tab-suffix=" (otwiera sie w nowej karcie)"><div id="cmstitle" class="footer__section-title text-uppercase"></div><ul id="onas"></ul></section></div><div class="col-12 col-md-4 col-lg-4 col-xl-4 offset-xl-12"><div class="footer__section-title">Kontakt</div><ul><li><span class="fa fa-phone text-color" aria-hidden="true"></span> 42 636 00 92</li><li><span class="fa fa-envelope text-color" aria-hidden="true"></span><span class="word-wrap" style="word-wrap: break-word;"><a class="link" href="mailto:charlie@kinosfera.pl
+">charlie@kinosfera.pl
+</a></span></li><li class="get-ticket"><a class="text-uppercase link" href="/MSI/mvc/pl/GetTicket/Index"><span class="fas fa-ticket-alt" aria-hidden="true"></span>Pobierz swoje bilety</a></li><li><a class="link" href="/MSI/mvc/pl/Sitemap/Index">Mapa strony</a></li></ul></div><div class="col-12 col-md-4 col-lg-3 col-xl-4 offset-xl-13"><ul class="footer__social"><li><a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/KinoCharlie/" title="Facebook (otwiera sie w nowej karcie)" class="fab fa-facebook-square fa-2x text-color"><span class="sr-only"><span lang="en">Facebook</span> (otwiera sie w nowej karcie)</span></a></li></ul><address class="footer__address"><div class="footer__section-title">Kino-Galeria Charlie</div><span class="fa fa-map-marker text-color" aria-hidden="true"></span> ul. Piotrkowska 203/205, 90-451 Ł&#243;dź<br><span class="fa fa-book text-color" aria-hidden="true"></span> 727-153-60-06<br></address></div></div><div class="row justify-content-center"><div class="col-12 footer__info"><div id="footer-logos"></div></div></div></div></footer>
+
+
+
+    
+
+    <script id="repo-template" type="text/x-handlebars-template">
+        <div class="modal  fade in dialog" id="RepoModal" style="display: block">
+
+            <button id="trap-top-focus" type="button" title="Początek okna dialogowego" aria-label="Początek okna dialogowego" style="opacity:0;cursor:pointer;" tabindex="0">
+                Początek okna dialogowego
+            </button>
+            <div class="dialog-backdrop active fade in" style="bottom: 0">
+                <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close modal-Focus first-element-in-modal" data-dismiss="modal" aria-label="Zamknij" title="Zamknij" id="closeModalBtn">
+                                <span class="sr-only">Zamknij </span>
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <h3 class="modal-title dialog-title " tabindex="0">
+                                <span class="glyphicon glyphicon-tag"></span>
+                                {{Name}}
+                            </h3>
+                        </div>
+                        <div class="modal-body" style=" word-wrap:break-word;">
+                            <div class="media">
+                                {{#ifCond PosterId '>' 0}}
+                                <div class="media-left hidden-xs" tabindex="0">
+                                    <button type="button" class="modal-Focus btn btn-link p-0" aria-label="Data: {{Name}}">
+                                        <img src="/MSI/ImageData.ashx?id={{PosterId}}&amp;mode=thumb" alt="{{Name}}" class="" />
+                                    </button>
+                                </div>
+                                {{/ifCond}}
+                                <div class="media-body" style=" word-wrap:break-word;" tabindex="0">
+                                    Data: <strong class="dialog-strong">{{Date}}</strong>
+                                    {{#if Hour}}
+                                    <div>Godzina: <strong class="dialog-strong">{{Hour}}</strong></div>
+                                    {{/if}}
+                                    {{#if Description}}
+                                    <br />
+                                    <div class="hidden-xs">{{{Description}}}</div>
+                                    {{/if}}
+                                </div>
+                                <div class="modal-footer">
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <button type="button" class="btn btn-anuluj btn-block modal-Focus" data-dismiss="modal" aria-label="Zamknij" title="Zamknij">
+                                                <span class="sr-only">Zamknij  </span>
+                                                <span class="glyphicon glyphicon-remove"></span>ANULUJ
+                                            </button>
+                                        </div>
+
+                                        {{#if ShowFreeEventButton}}
+                                        <div class="col-sm-4">
+                                            <a href="{{ UrlBuy }}" class="btn btn-kup btn-block modal-Focus">
+                                                <span class="glyphicon glyphicon-star"></span>WYBIERAM
+                                            </a>
+                                        </div>
+                                        {{/if}}
+                                        {{#if ShowBuyButton}}
+                                        <div class="col-sm-4">
+                                            <a href="{{ UrlBuy }}" class="btn btn-kup btn-block  modal-Focus">
+                                                <span class="glyphicon glyphicon-credit-card"></span>KUP BILET
+                                            </a>
+                                        </div>
+                                        {{/if}}
+                                        {{#if ShowReservationButton}}
+                                        <div class="col-sm-5">
+                                            <a href="{{ UrlRez }}" class="btn btn-rezerwuj btn-block modal-Focus">
+                                                <span class="glyphicon glyphicon-star"></span>REZERWUJ MIEJSCE
+                                            </a>
+                                        </div>
+                                        {{/if}}
+
+                                    </div>
+                                    <div class="row" tabindex="0" id="modalLastItem">
+                                        <div class="col-12" style="margin-top: 15px; text-align: justify">
+                                            <div class="alert alert-warning last-element-on-modal" style="margin-bottom: 0">
+                                                Uwaga! W następnym kroku nie ma już możliwości wyboru pomiędzy Kupnem bilet&#243;w a Rezerwacją miejsc.
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="trap-down-focus" type="button" title="Koniec okna dialogowego" aria-label="Koniec okna dialogowego" style="opacity:0;cursor:pointer;position:absolute;left:-100px;">
+                Koniec okna dialogowego
+            </button>
+        </div>
+    </script>
+    <script type="text/javascript">
+        var RepertoireEvents = [{ 'Id': 99837, 'Name': 'Árva', 'Date': '22.12.2026', 'Hour': '14:00', 'PosterId': '3170', 'Description': 'Budapeszt, rok 1957. Świat młodego chłopca, Andora, wywraca się do góry nogami, kiedy w jego życiu pojawia się mężczyzna twierdzący, że jest jego prawdziwym ojcem. Wychowywany do tej pory przez matkę opowiadającą mu idealizowane historie o jego zmarłym tacie, Andor próbuje znaleźć swoje miejsce w świecie, w którym panują komunistyczne...', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99833, 'Name': 'Camino dla opornych', 'Date': '22.12.2026', 'Hour': '14:00', 'PosterId': '3045', 'Description': 'Zmagająca się z przeszłością kobieta oraz zbuntowany nastolatek wyruszają na pielgrzymkę do Santiago de Compostela. ', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99860, 'Name': 'Diuna: Część trzecia', 'Date': '22.12.2026', 'Hour': '16:50', 'PosterId': '3186', 'Description': 'Muad\u0027Dib, dziedzic niewyobrażalnej mocy, urzeczywistnia starożytny plan stworzenia superistoty, władcy wśród ludzi, a nie w niebiosach.', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99861, 'Name': 'Diuna: Część trzecia', 'Date': '22.12.2026', 'Hour': '19:45', 'PosterId': '3186', 'Description': 'Muad\u0027Dib, dziedzic niewyobrażalnej mocy, urzeczywistnia starożytny plan stworzenia superistoty, władcy wśród ludzi, a nie w niebiosach.', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99834, 'Name': 'Drakula', 'Date': '22.12.2026', 'Hour': '19:30', 'PosterId': '3168', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99924, 'Name': 'Dziki koń dziewięć', 'Date': '22.12.2026', 'Hour': '17:10', 'PosterId': '2993', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99927, 'Name': 'Dziki koń dziewięć', 'Date': '22.12.2026', 'Hour': '19:40', 'PosterId': '2993', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99934, 'Name': 'Dziki koń dziewięć', 'Date': '22.12.2026', 'Hour': '14:20', 'PosterId': '2993', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99886, 'Name': 'Jestem Rocky', 'Date': '22.12.2026', 'Hour': '17:00', 'PosterId': '3043', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99897, 'Name': 'Lalka', 'Date': '22.12.2026', 'Hour': '14:05', 'PosterId': '2980', 'Description': 'Bogaty warszawski kupiec zakochuje się w zubożałej arystokratce.\u003cbr\u003e\u003cbr\u003eWarszawa końca XIX wieku. Serce Stanisława Wokulskiego (Marcin Dorociński) owładnięte jest szaloną miłością do Izabeli Łęckiej (Kamila Urzędowska). On, dzięki fortunie zdobytej na wojnie, powraca do kraju i postanawia wkroczyć do świata wyższych sfer, aby...', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99831, 'Name': 'Mali detektywi i Tajemniczy prezent', 'Date': '22.12.2026', 'Hour': '18:05', 'PosterId': '0', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99873, 'Name': 'Najlepsza owsianka na świecie', 'Date': '22.12.2026', 'Hour': '17:40', 'PosterId': '3095', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99885, 'Name': 'Najlepsza owsianka na świecie', 'Date': '22.12.2026', 'Hour': '15:25', 'PosterId': '3095', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99912, 'Name': 'Nasza rewolucja', 'Date': '22.12.2026', 'Hour': '17:20', 'PosterId': '3121', 'Description': 'On – żywiołowy, głośny, charyzmatyczny. Ona – odważna, delikatna, pełna ciepła. Bezgranicznie w sobie zakochani i przekonani, że razem mogą zmieniać świat – Jacek i Grażyna Kuroniowie. Rezygnują z prywatności, by oddać życie walce o wolność. Ich mieszkanie staje się \"kwaterą główną\" opozycji; miejscem spotkań ludzi gotowych...', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99832, 'Name': 'Odwilż', 'Date': '22.12.2026', 'Hour': '16:00', 'PosterId': '3193', 'Description': 'Chile, 1992. Kraj w cieniu niedawno zakończonej dyktatury. Kurort narciarski położony wśród ośnieżonych szczytów Andów i tajemnicze zniknięcie… Oficjalny kandydat Chile do Oscara w kategorii Najlepszy Film Międzynarodowy. A w jednej z ról – Jakub Gierszał w nowym, niepokojącym wydaniu.\u003cbr\u003e\u003cbr\u003eDziewięcioletnia Inés spędza ferie...', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99836, 'Name': 'Pikkuli i Świąteczny Renifer', 'Date': '22.12.2026', 'Hour': '16:35', 'PosterId': '3163', 'Description': 'Nad śnieżnym lasem Sunny Moor zapada niepokojąca cisza – magiczna gwiazda na choince gaśnie, a dorośli ogłaszają odwołanie Świąt. Czy Pikkuli i jego przyjaciele zdołają ocalić to, co w Bożym Narodzeniu najważniejsze?\u003cbr\u003e\u003cbr\u003eDla małego Pikkuliego Święta są czasem radości, ciepła i wspólnego świętowania. Tymczasem w jego leśnej...', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99838, 'Name': 'Razem czy osobno', 'Date': '22.12.2026', 'Hour': '18:00', 'PosterId': '2855', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99935, 'Name': 'Sekrety i kłamstwa', 'Date': '22.12.2026', 'Hour': '19:20', 'PosterId': '3156', 'Description': 'Hortense mieszka w Londynie, jest okulistką świetnie radzącą sobie w życiu. Po śmierci matki zostaje nagle sama. Była w dzieciństwie adoptowana i teraz, gdy nie ma już nikogo bliskiego, pragnie dowiedzieć się, kim byli jej naturalni rodzice. Prawdziwa matka Hortense, Cynthia, pracuje jako robotnica w fabryce opakowań. Starzejąca...', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99835, 'Name': 'Śmiertelnie proste', 'Date': '22.12.2026', 'Hour': '20:20', 'PosterId': '3181', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99870, 'Name': 'Violetta Villas', 'Date': '22.12.2026', 'Hour': '15:00', 'PosterId': '3119', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99899, 'Name': 'Violetta Villas', 'Date': '22.12.2026', 'Hour': '17:10', 'PosterId': '3119', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99900, 'Name': 'Violetta Villas', 'Date': '22.12.2026', 'Hour': '19:40', 'PosterId': '3119', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99914, 'Name': 'Wicker', 'Date': '22.12.2026', 'Hour': '19:50', 'PosterId': '3174', 'Description': 'Wykluczona przez społeczność rybaczka zleca miejscowemu koszykarzowi wyplecenie dla niej męża. Gdy jednak wiklinowy człowiek okazuje się kimś niezwykłym, jego pojawienie się wywołuje zazdrość i chaos, które zagrażają spokojowi całej wioski.', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99926, 'Name': 'Wicker', 'Date': '22.12.2026', 'Hour': '15:00', 'PosterId': '3174', 'Description': 'Wykluczona przez społeczność rybaczka zleca miejscowemu koszykarzowi wyplecenie dla niej męża. Gdy jednak wiklinowy człowiek okazuje się kimś niezwykłym, jego pojawienie się wywołuje zazdrość i chaos, które zagrażają spokojowi całej wioski.', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99911, 'Name': 'Zero A.D.', 'Date': '22.12.2026', 'Hour': '15:00', 'PosterId': '3154', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false},{ 'Id': 99887, 'Name': 'Zobaczysz wszystko', 'Date': '22.12.2026', 'Hour': '19:30', 'PosterId': '3098', 'Description': '', 'ShowBuyButton': true, 'ShowReservationButton': true, 'ShowFreeEventButton': false}];
+    </script>
+<script>
+    $(document).ready(function () {
+        $("#RepoModal").on('shown.bs.modal', function () {
+            $(this).find('#closeModalBtn').focus();
+        });
+    });
+</script>
+
+
+            <script type="text/javascript" src="/MSI/Themes/light/Scripts/repertoire_filters.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/glide.min.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/jquery.countdown.min.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/moment-with-locales.min.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/bootstrap.bundle.min.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/tempusdominus-bootstrap-4.min.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/repertoire.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/passes.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/svgicons.class.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/global.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/main.js?v=110326112524"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/jquery-cookie.min.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/cookies.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/calendar.min.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/cms.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/jquery.inputmask.bundle.min.js?v=102026012828"></script>
+        <script type="text/javascript" src="/MSI/Themes/light/Scripts/slick.min.js?v=102026012828"></script>
+
+
+
+    <script>
+        getCms(currentLanguage);
+        getFooterImages();
+        initSkipLinks();
+    </script>
+
+    <script type="text/javascript">
+        (function ($) {
+            $(window).on('load', function () {
+                $('#preloader').fadeOut('slow', function () { $(this).remove(); });
+            });
+            $("#scrollToVodButton").click(function () {
+                $([document.documentElement, document.body]).animate({
+                    scrollTop: $("#eventsVod").offset().top
+                }, 2000);
+            });
+        })(jQuery);
+    </script>
+
+    <script type="text/javascript">
+        (function ($) {
+            var lng = "pl";
+            var theMonths;
+            var theDays;
+
+            theMonths = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"];
+
+            theDays = ["P", "W", "Ś", "C", "P", "S", "N"];
+
+            Global.init({
+                months: theMonths,
+                days: theDays,
+                allDatesUrl: window.location.protocol + "//" + window.location.host + "/MSI/mvc/pl/AllDates?sort=Name",
+                currentLocale: 'pl'
+            });
+
+            Filter.init({
+                currentLocale: 'pl',
+                getShortEventsWithFiltersUrl: window.location.protocol + "//" + window.location.host + "/MSI/mvc/pl/Repertoire/GetShortEventsWithFilters"
+            });
+        })(jQuery);
+    </script>
+
+    <script type="text/javascript">
+        $(window).on('load', function () {
+            $(".se-pre-con").fadeOut("slow");
+        });
+    </script>
+
+</body>
+</html>

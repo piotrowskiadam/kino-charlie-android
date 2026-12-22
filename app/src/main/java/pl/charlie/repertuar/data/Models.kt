@@ -15,6 +15,7 @@ data class Film(
     val detailsFetched: Boolean = false,
     val thumbnailUrl: String = "",
     val ticketPosterUrl: String = "",
+    val originalTitle: String = "",
 ) {
     val posterCandidates: List<String> get() = listOf(posterUrl, ticketPosterUrl).filter { it.isNotBlank() }.distinct()
 }

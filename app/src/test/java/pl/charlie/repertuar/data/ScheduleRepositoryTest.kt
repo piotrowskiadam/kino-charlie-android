@@ -13,7 +13,7 @@ import org.junit.rules.TemporaryFolder
 class ScheduleRepositoryTest {
     @get:Rule val temporary = TemporaryFolder()
     private val date = LocalDate.parse("2026-10-30")
-    private val film = Film("123", "Przykładowy film", "https://www.charlie.pl/index.php?i=film&id=123")
+    private val film = Film("123", "Przykładowy film", "https://www.charlie.pl/index.php?i=film&id=123", originalTitle = "Sample Film")
     private val day = ScheduleDay(date, listOf(film), listOf(Screening("123", date, "18:00", "Studyjna",
         "https://bilety.charlie.pl/MSI/Default.aspx?event_id=123", "digital · napisy")), 1_000L)
     private val offline = object : CinemaSource {
@@ -73,6 +73,7 @@ class ScheduleRepositoryTest {
         val reopened = ScheduleRepository(directory, offline)
         reopened.load()
         assertEquals("Przykładowy film", reopened.library.value.films["123"]?.title)
+        assertEquals("Sample Film", reopened.library.value.films["123"]?.originalTitle)
         assertEquals("18:00", reopened.library.value.days[date]?.screenings?.single()?.time)
         assertEquals(listOf("digital", "napisy"), reopened.library.value.days[date]?.screenings?.single()?.labels)
         assertEquals(setOf("123"), reopened.library.value.savedIds)

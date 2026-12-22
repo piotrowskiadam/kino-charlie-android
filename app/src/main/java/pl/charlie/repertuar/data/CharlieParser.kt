@@ -1,5 +1,6 @@
 package pl.charlie.repertuar.data
 
+import java.text.Normalizer
 import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.Duration
@@ -12,18 +13,21 @@ class CharlieParser {
     fun ticketPosters(html: String, day: ScheduleDay): Map<String, String> {
         val document = Jsoup.parse(html, "https://bilety.charlie.pl/MSI/mvc/pl")
         val dateLabel = day.date.format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("pl")))
-        fun titleKey(value: String) = value.lowercase(Locale.forLanguageTag("pl"))
+        fun titleKey(value: String) = Normalizer.normalize(value.lowercase(Locale.forLanguageTag("pl")).replace('ł', 'l'), Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "")
             .replace(Regex("[^\\p{L}\\p{N}]"), "")
         val result = mutableMapOf<String, String>()
         for (screening in day.screenings) {
             val eventId = Regex("[?&]event_id=(\\d+)(?:&|$)")
                 .find(SourceLinks.booking(screening.bookingUrl))?.groupValues?.get(1) ?: continue
             val film = day.films.firstOrNull { it.id == screening.filmId } ?: continue
+            val acceptedTitles = listOf(film.title, film.originalTitle).map(::titleKey).filter { it.isNotEmpty() }.toSet()
             for (link in document.select("a[data-event=$eventId]")) {
                 if (link.text().trim().padStart(5, '0') != screening.time ||
                     !link.attr("aria-label").replace('\u00A0', ' ').contains(dateLabel)) continue
                 val card = link.closest(".movies-movie__single") ?: continue
-                if (titleKey(card.selectFirst(".movies-movie__single__title")?.text().orEmpty()) != titleKey(film.title)) continue
+                val cardTitle = titleKey(card.selectFirst(".movies-movie__single__title")?.text().orEmpty())
+                if (cardTitle !in acceptedTitles) continue
                 val poster = SourceLinks.poster(card.selectFirst("img[src]")?.absUrl("src").orEmpty())
                 if (poster.isNotBlank()) result[film.id] = poster
             }
@@ -89,6 +93,8 @@ class CharlieParser {
             }?.wholeText()?.lines()?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
             val booking = row.select("a[href]").map { SourceLinks.booking(it.absUrl("href")) }
                 .firstOrNull { it.isNotBlank() }.orEmpty()
+            val originalTitle = element.closest("td")?.selectFirst("i")?.text()?.trim()
+                ?.removePrefix("(")?.removeSuffix(")")?.trim().orEmpty()
             val film = Film(
                 id = id, title = element.text(), sourceUrl = sourceUrl,
                 posterUrl = SourceLinks.cinema(work?.optString("image").orEmpty()),
@@ -96,6 +102,7 @@ class CharlieParser {
                 production = metadata.getOrNull(1).orEmpty(),
                 durationMinutes = duration, director = work?.optString("director").orEmpty(),
                 thumbnailUrl = SourceLinks.cinema(row.selectFirst("img[src*=grafika/filmy/male]")?.absUrl("src").orEmpty()),
+                originalTitle = originalTitle,
             )
             films[id] = film
             val labels = element.closest("td")?.select("span[title]").orEmpty()
