@@ -34,6 +34,7 @@ Punkt wejścia dla kolejnych zmian w aplikacji. Opis aktualnej implementacji jes
 | [Raport 0.1.7](qa/2026-10-30-0.1.7.md) | Rozpoznawalne przyciski sprawdzania i odświeżania |
 | [Raport 0.1.8](qa/2026-12-22-0.1.8.md) | Etykiety seansów (digital, napisy, dubbing) i artefakt 0.1.8 |
 | [Raport 0.1.9](qa/2026-12-22-0.1.9.md) | Dopasowanie zapasowych plakatów MSI po tytule oryginalnym |
+| [Raport 0.1.10](qa/2026-12-22-0.1.10.md) | Przełącznik motywu OLED, popup aktualizacji i zrzuty 0.1.10 |
 | [Weryfikacja licencji](qa/2026-10-31-license.md) | Zmiana dokumentacyjna: MIT, zakres praw i odnośniki |
 | [Śledzenie prac](agents/issue-tracker.md) | Miejsce zapisu zakresu zmian i ograniczeń |
 | [Instrukcje dla agentów](../AGENTS.md) | Warunki sięgania do dokumentów i ich aktualizowania |

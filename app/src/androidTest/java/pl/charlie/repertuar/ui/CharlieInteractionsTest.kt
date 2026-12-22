@@ -24,7 +24,8 @@ class CharlieInteractionsTest {
         compose.setContent { CharlieTheme {
             CharlieApp(Library(), false, null, false, {}, {}, {}, {}, today,
                 updates = AppUpdateUi(UpdateState(newer),
-                    transfer = ApkDownloadState(ready, DownloadPhase.Ready, 300L), install = { installed = true }))
+                    transfer = ApkDownloadState(ready, DownloadPhase.Ready, 300L), install = { installed = true },
+                    dismissedVersion = "0.1.9"))
         } }
         compose.onNodeWithTag("tab-cinema").performClick()
         compose.onNodeWithText("Zainstaluj aktualizację").performScrollTo().assertIsEnabled().performClick()
@@ -59,7 +60,7 @@ class CharlieInteractionsTest {
             CharlieApp(Library(), false, null, online.value, {}, {}, {}, { opened = true }, today,
                 updates = AppUpdateUi(UpdateState(release),
                     download = { transfer.value = ApkDownloadState(it, DownloadPhase.Downloading, 75L) },
-                    transfer = transfer.value, install = { installed = true }))
+                    transfer = transfer.value, install = { installed = true }, dismissedVersion = "0.1.9"))
         } }
         compose.onNodeWithTag("tab-cinema").performClick()
         compose.onNodeWithText("Pobierz aktualizację").performScrollTo().performClick()
@@ -99,7 +100,7 @@ class CharlieInteractionsTest {
         compose.setContent { CharlieTheme {
             CharlieApp(library, false, null, true, {}, {}, {}, {}, today,
                 updates = AppUpdateUi(UpdateState(AppRelease(AppVersion.parse("0.1.9")), 1_000L),
-                    download = { downloaded = it }))
+                    download = { downloaded = it }, dismissedVersion = "0.1.9"))
         } }
         compose.onNodeWithTag("tab-cinema").performClick()
         compose.onNodeWithText("Dostępna wersja 0.1.9").performScrollTo().assertIsDisplayed()
@@ -115,7 +116,8 @@ class CharlieInteractionsTest {
     @Test fun knownUpdateRemainsVisibleOfflineWithoutAllowingDownloadOrChecking() {
         compose.setContent { CharlieTheme {
             CharlieApp(Library(), false, null, false, {}, {}, {}, {}, today,
-                updates = AppUpdateUi(UpdateState(AppRelease(AppVersion.parse("0.1.9")), 1_000L)))
+                updates = AppUpdateUi(UpdateState(AppRelease(AppVersion.parse("0.1.9")), 1_000L),
+                    dismissedVersion = "0.1.9"))
         } }
         compose.onNodeWithContentDescription("Dostępna aktualizacja aplikacji", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("tab-cinema").performClick()
@@ -338,5 +340,38 @@ class CharlieInteractionsTest {
         compose.onNodeWithTag("film-one").performScrollTo().performClick()
         compose.onNodeWithTag("film-details").performScrollToNode(hasTestTag("detail-labels-$today|16:50|one|Studyjna"))
         compose.onNodeWithTag("detail-labels-$today|16:50|one|Studyjna", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test fun themeSelectorSwitchesBetweenSystemLightAndOledDark() {
+        val selectedTheme = mutableStateOf(ThemePreference.System)
+        compose.setContent { CharlieTheme(dark = selectedTheme.value == ThemePreference.Dark) {
+            CharlieApp(Library(), false, null, true, {}, {}, {}, {}, today,
+                theme = selectedTheme.value, onThemeChange = { selectedTheme.value = it })
+        } }
+        compose.onNodeWithTag("tab-cinema").performClick()
+        compose.onNodeWithTag("theme-system").performScrollTo().assertIsSelected()
+        compose.onNodeWithTag("theme-dark").performScrollTo().performClick()
+        compose.onNodeWithTag("theme-dark").assertIsSelected()
+        compose.runOnIdle { assertEquals(ThemePreference.Dark, selectedTheme.value) }
+    }
+
+    @Test fun updateDialogCanBeDismissedOrStartDownload() {
+        val release = AppRelease(AppVersion.parse("0.2.0"), 300L, "a".repeat(64))
+        val dismissed = mutableStateOf<String?>(null)
+        var downloaded: AppRelease? = null
+        compose.setContent { CharlieTheme {
+            CharlieApp(Library(), false, null, true, {}, {}, {}, {}, today,
+                updates = AppUpdateUi(UpdateState(release, 1_000L),
+                    download = { downloaded = it },
+                    dismissedVersion = dismissed.value,
+                    dismissPrompt = { dismissed.value = it }))
+        } }
+        compose.onNodeWithTag("update-dialog").assertIsDisplayed()
+        compose.onNodeWithText("Później").performClick()
+        compose.onNodeWithTag("update-dialog").assertDoesNotExist()
+        compose.runOnIdle { dismissed.value = null }
+        compose.onNodeWithTag("update-dialog").assertIsDisplayed()
+        compose.onNodeWithText("Pobierz").performClick()
+        compose.runOnIdle { assertEquals(release, downloaded) }
     }
 }

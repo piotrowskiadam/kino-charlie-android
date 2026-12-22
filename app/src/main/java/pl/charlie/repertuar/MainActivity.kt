@@ -22,6 +22,8 @@ import androidx.browser.customtabs.CustomTabsIntent
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.Lifecycle
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import pl.charlie.repertuar.data.SourceLinks
 import pl.charlie.repertuar.ui.*
@@ -53,12 +55,29 @@ class MainActivity : ComponentActivity() {
             val startup by model.startup.collectAsStateWithLifecycle()
             val updates by model.updates.collectAsStateWithLifecycle()
             val download by model.apkDownload.collectAsStateWithLifecycle()
+            val theme by model.theme.collectAsStateWithLifecycle()
+            val dismissedUpdate by model.dismissedUpdate.collectAsStateWithLifecycle()
+            val systemDark = isSystemInDarkTheme()
+            val effectiveDark = when (theme) {
+                ThemePreference.System -> systemDark
+                ThemePreference.Light -> false
+                ThemePreference.Dark -> true
+            }
+            LaunchedEffect(effectiveDark) {
+                enableEdgeToEdge(
+                    statusBarStyle = if (effectiveDark) SystemBarStyle.dark(Color.TRANSPARENT)
+                        else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
+                    navigationBarStyle = if (effectiveDark) SystemBarStyle.dark(Color.BLACK)
+                        else SystemBarStyle.light(paper, Color.BLACK),
+                )
+            }
             LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.onResume() }
-            CharlieTheme {
+            CharlieTheme(dark = effectiveDark) {
                 CharlieApp(library, refreshing, error, online, model::refresh, model::save,
                     { screening -> SourceLinks.booking(screening.bookingUrl).takeIf { it.isNotBlank() }?.let(::open) },
                     ::open, today, startup, AppUpdateUi(updates, model::checkUpdates, model::downloadUpdate,
-                        download, ::installUpdate, model::cancelDownload))
+                        download, ::installUpdate, model::cancelDownload, dismissedUpdate, model::dismissUpdatePrompt),
+                    theme, model::setTheme)
             }
         }
     }

@@ -21,6 +21,8 @@ data class AppUpdateUi(
     val transfer: ApkDownloadState = ApkDownloadState(),
     val install: () -> Unit = {},
     val cancel: () -> Unit = {},
+    val dismissedVersion: String? = null,
+    val dismissPrompt: (String) -> Unit = {},
 )
 
 @Composable

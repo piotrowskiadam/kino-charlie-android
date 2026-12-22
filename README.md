@@ -11,22 +11,24 @@ Kotlin · Jetpack Compose · Material 3 · Android 8.0+
 **Niezależny projekt hobbystyczny, udostępniany bezpłatnie i bez celu zarobkowego.** Autor nie jest powiązany z Kinem Charlie; aplikacja powstała jako alternatywny, wygodny sposób przeglądania publicznego repertuaru. [Charakter projektu i zastrzeżenia](#charakter-projektu-i-zastrzeżenia).
 
 <p align="center">
-  <img src="docs/screenshots/0.1.5/repertuar.png" width="260" alt="Dzisiejszy repertuar: logo kina, plakaty i godziny pod nazwami sal">
-  <img src="docs/screenshots/0.1.5/szczegoly.png" width="260" alt="Szczegóły filmu z plakatem i opisem">
+  <img src="docs/screenshots/0.1.10/repertuar-jasny.png" width="240" alt="Dzisiejszy repertuar w jasnym motywie: plakaty, sale, etykiety seansów i godziny">
+  <img src="docs/screenshots/0.1.10/repertuar-oled.png" width="240" alt="Dzisiejszy repertuar w ciemnym motywie OLED z etykietami seansów">
+  <img src="docs/screenshots/0.1.5/szczegoly.png" width="240" alt="Szczegóły filmu z plakatem i opisem">
 </p>
 
 ## Wypróbuj aplikację
 
-**[Pobierz APK 0.1.7](https://github.com/piotrowskiadam/kino-charlie-android/releases/download/v0.1.7/Charlie-MVP-0.1.7.apk)** · [Wydanie](https://github.com/piotrowskiadam/kino-charlie-android/releases/tag/v0.1.7)
+**[Pobierz APK 0.1.10](https://github.com/piotrowskiadam/kino-charlie-android/releases/download/v0.1.10/Charlie-MVP-0.1.10.apk)** · [Wydanie](https://github.com/piotrowskiadam/kino-charlie-android/releases/tag/v0.1.10)
 
-MVP do testowania na Androidzie 8 lub nowszym. Pobierz APK na telefon i zezwól wybranej przeglądarce lub menedżerowi plików na instalację tej aplikacji. Pierwsze przygotowanie wymaga internetu; następne uruchomienia korzystają z danych na urządzeniu. APK używa podpisu testowego. Sumę SHA-256 i wyniki kontroli zawiera [raport wydania](docs/qa/2026-10-30-0.1.7.md).
+MVP do testowania na Androidzie 8 lub nowszym. Pobierz APK na telefon i zezwól wybranej przeglądarce lub menedżerowi plików na instalację tej aplikacji. Pierwsze przygotowanie wymaga internetu; następne uruchomienia korzystają z danych na urządzeniu. APK używa podpisu testowego. Sumę SHA-256 i wyniki kontroli zawiera [raport wydania](docs/qa/2026-12-22-0.1.10.md).
 
 ## Film, godzina i właściwa sala
 
 - Repertuar na dziś i do 13 kolejnych dni, o ile kino opublikowało seanse.
 - Godziny pogrupowane pod **wyraźną nazwą sali**. Ta sama godzina w różnych salach to osobne przyciski.
+- **Etykiety seansów** ze strony kina (`digital`, `napisy`, `dubbing` i inne znaczniki) widoczne przy godzinach, w zapisanych filmach, szczegółach oraz w arkuszu zakupu.
 - Wyszukiwanie także bez polskich znaków, opisy filmów i zapisane ulubione.
-- Plakaty kina oraz zapasowe obrazy z jego systemu biletowego, powiązane z konkretnym seansem.
+- Pełne plakaty kina oraz zapasowe obrazy z systemu biletowego dopasowywane po tytule polskim lub oryginalnym.
 - Jawnie opisane wyszukiwanie tytułu w Filmweb.
 
 <p align="center"><img src="docs/screenshots/0.1.5/wybor-sali.png" width="260" alt="Wybrany seans z wyróżnioną nazwą sali przed przejściem do kasy"></p>
@@ -44,11 +46,24 @@ Później aplikacja pokazuje lokalny cache bez czekania na sieć. Odświeżanie 
   <img src="docs/screenshots/0.1.5/ciemny-offline.png" width="260" alt="Zapisany repertuar w ciemnym motywie bez internetu">
 </p>
 
-Interfejs obsługuje jasny motyw z czarnym tekstem i ciemny motyw OLED z białym tekstem oraz czystą czernią tła, powiększanie czcionki, systemowy przycisk Wstecz i nawigację boczną na szerokich ekranach.
+## Motywy graficzne
+
+Aplikacja wspiera dwa dopracowane motywy oraz ręczny wybór w zakładce **Kino → Wygląd** (**Systemowy**, **Jasny**, **Ciemny (OLED)**) — przełączenie działa natychmiast i zapamiętuje Twój wybór niezależnie od ustawień systemu Android:
+
+- **Jasny motyw (kieszonkowy program kinowy):** ciepła papierowa powierzchnia (`#F8F4EC`), czysty czarny tekst (`#000000`) i stonowany bordowy akcent dla aktywnego dnia oraz głównych przycisków.
+- **Ciemny motyw (OLED):** prawdziwa czerń tła i pasków systemowych (`#000000`), czysty biały tekst (`#FFFFFF`), delikatne monochromatyczne obrysy etykiet oraz pozytywowe logo kina na białej tabliczce.
+
+<p align="center">
+  <img src="docs/screenshots/0.1.10/repertuar-jasny.png" width="240" alt="Jasny motyw: ciepła papierowa powierzchnia, czarny tekst i etykiety seansów">
+  <img src="docs/screenshots/0.1.10/repertuar-oled.png" width="240" alt="Ciemny motyw OLED: czysta czerń, biały tekst i pozytywowe logo kina">
+  <img src="docs/screenshots/0.1.10/wyglad-oled.png" width="240" alt="Sekcja Wygląd w zakładce Kino: ręczny wybór motywu Systemowy, Jasny lub Ciemny (OLED)">
+</p>
+
+Interfejs obsługuje również powiększanie czcionki, systemowy przycisk Wstecz i nawigację boczną na szerokich ekranach.
 
 ## Aktualizacje aplikacji
 
-W zakładce **Kino → Aktualizacje aplikacji** sprawdzisz zainstalowaną wersję i dostępne wydanie. Aplikacja sprawdza GitHuba w tle najwyżej raz na dobę podczas używania; możesz też wybrać **Sprawdź aktualizacje**. Nowa wersja dodaje dyskretną kropkę na zakładce Kino.
+W zakładce **Kino → Aktualizacje aplikacji** sprawdzisz zainstalowaną wersję i dostępne wydanie. Aplikacja sprawdza GitHuba automatycznie w tle najwyżej raz na dobę podczas używania; możesz też wybrać **Sprawdź aktualizacje**. Gdy pojawi się nowsza wersja, aplikacja wyświetla nienachalne okienko dialogowe z pytaniem o pobranie (**Pobierz** lub **Później** — odrzucenie jest zapamiętywane dla tej wersji) oraz dyskretną kropkę na zakładce **Kino**.
 
 **Pobierz aktualizację** pobiera APK wewnątrz aplikacji, pokazując postęp i możliwość anulowania. Gotowy plik pozostaje na telefonie po restarcie; **Zainstaluj aktualizację** działa także offline i otwiera instalator Androida. Przy pierwszej takiej instalacji zezwól Charlie na instalowanie aplikacji z tego źródła, a następnie potwierdź aktualizację. Przeglądarka i menedżer plików nie uczestniczą w pobieraniu. Przerwany transfer można ponowić od początku. Nowy przepływ jest dostępny od 0.1.6; starszy klient pobierze tę pierwszą aktualizację dotychczasowym sposobem. Repertuar działa niezależnie od aktualizacji; brak sieci zachowuje poprzednią informację. Wykrywane są zwykłe wydania z właściwym APK, z pominięciem draft i prerelease.
 
@@ -77,7 +92,7 @@ Bez klucza do bazy filmów i konfiguracji backendu. [Przewodnik developmentu](do
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-Testy obejmują import prawdziwych fixture HTML, zgodność sal i biletów, dopasowanie plakatów, cache po restarcie oraz interakcje Compose. Opcjonalny test żywej strony jest oddzielony od testów deterministycznych. Rzeczywisty zakres kontroli i screenshotów opisuje [raport 0.1.7](docs/qa/2026-10-30-0.1.7.md).
+Testy obejmują import prawdziwych fixture HTML, zgodność sal i biletów, dopasowanie plakatów, cache po restarcie oraz interakcje Compose. Opcjonalny test żywej strony jest oddzielony od testów deterministycznych. Rzeczywisty zakres kontroli i screenshotów opisuje [raport 0.1.10](docs/qa/2026-12-22-0.1.10.md).
 
 ## Architektura i dalszy rozwój
 

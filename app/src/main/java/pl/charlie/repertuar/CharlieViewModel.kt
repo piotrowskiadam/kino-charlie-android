@@ -9,12 +9,18 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import pl.charlie.repertuar.ui.ThemePreference
 
 class CharlieViewModel(application: Application) : AndroidViewModel(application) {
     private val app = application as CharlieApplication
+    private val prefs = app.getSharedPreferences("charlie_prefs", Context.MODE_PRIVATE)
     val library = app.repository.library
     val updates = app.updates.state
     val apkDownload = app.apkDownloads.state
+    private val mutableTheme = MutableStateFlow(ThemePreference.fromStorage(prefs.getString("theme", null)))
+    val theme = mutableTheme.asStateFlow()
+    private val mutableDismissedUpdate = MutableStateFlow(prefs.getString("dismissed_update_version", null))
+    val dismissedUpdate = mutableDismissedUpdate.asStateFlow()
     private val mutableToday = MutableStateFlow(cinemaToday())
     val today = mutableToday.asStateFlow()
     private val mutableStartup = MutableStateFlow(StartupPhase.CheckingCache)
@@ -72,6 +78,16 @@ class CharlieViewModel(application: Application) : AndroidViewModel(application)
                 currentDate !in library.value.days) refresh()
             else if (!hasRequestedAssets && library.value.days.values.any(library.value::needsPosters)) requestAssets()
         }
+    }
+
+    fun setTheme(preference: ThemePreference) {
+        prefs.edit().putString("theme", preference.storageValue).apply()
+        mutableTheme.value = preference
+    }
+
+    fun dismissUpdatePrompt(version: String) {
+        prefs.edit().putString("dismissed_update_version", version).apply()
+        mutableDismissedUpdate.value = version
     }
 
     fun downloadUpdate(release: pl.charlie.repertuar.updates.AppRelease) = app.downloadUpdate(release)

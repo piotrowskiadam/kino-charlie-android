@@ -47,7 +47,8 @@ private fun String.searchKey() = Normalizer.normalize(lowercase(Polish).replace(
 fun CharlieApp(library: Library, refreshing: Boolean, error: String?, online: Boolean,
     onRefresh: () -> Unit, onSave: (String) -> Unit, onBook: (Screening) -> Unit,
     onOpenUrl: (String) -> Unit, today: LocalDate, startupPhase: StartupPhase = StartupPhase.Ready,
-    updates: AppUpdateUi = AppUpdateUi()) {
+    updates: AppUpdateUi = AppUpdateUi(), theme: ThemePreference = ThemePreference.System,
+    onThemeChange: (ThemePreference) -> Unit = {}) {
     if (startupPhase == StartupPhase.CheckingCache) {
         Surface(Modifier.fillMaxSize().testTag("startup-cache")) {
             Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.Center) { CinemaLogo() }
@@ -115,7 +116,7 @@ fun CharlieApp(library: Library, refreshing: Boolean, error: String?, online: Bo
                 if (detail != null) {
                     FilmDetails(detail, library, today, onOpenUrl, { booking = it }, onRefresh)
                 } else if (tab == 2) {
-                    CinemaInfo(library, online, refreshing, onRefresh, onOpenUrl, updates)
+                    CinemaInfo(library, online, refreshing, onRefresh, onOpenUrl, updates, theme, onThemeChange)
                 } else {
                     val screenings = library.days[date]?.screenings.orEmpty()
                     val films = if (tab == 1) library.savedIds.mapNotNull { library.films[it] }.sortedBy { it.title }
@@ -205,6 +206,43 @@ fun CharlieApp(library: Library, refreshing: Boolean, error: String?, online: Bo
             }
         }
     }
+    val promptRelease = updates.state.available?.takeIf { release ->
+        startupPhase == StartupPhase.Ready &&
+            updates.dismissedVersion != release.version.toString() &&
+            !updates.transfer.busy &&
+            !(updates.transfer.phase == pl.charlie.repertuar.updates.DownloadPhase.Ready &&
+                updates.transfer.release?.version == release.version)
+    }
+    if (promptRelease != null && booking == null) {
+        AlertDialog(
+            onDismissRequest = { updates.dismissPrompt(promptRelease.version.toString()) },
+            containerColor = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            titleContentColor = MaterialTheme.colorScheme.primary,
+            textContentColor = MaterialTheme.colorScheme.onSurface,
+            title = { Text("Dostępna aktualizacja ${promptRelease.version}", style = MaterialTheme.typography.headlineSmall) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Ukazała się nowsza wersja Charlie (${promptRelease.version}, obecnie masz ${BuildConfig.VERSION_NAME}). Czy chcesz ją teraz pobrać?",
+                        style = MaterialTheme.typography.bodyLarge)
+                    if (!online) Text("Połącz się z internetem, aby pobrać aktualizację.",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            },
+            confirmButton = {
+                ProgramButton(onClick = {
+                    updates.dismissPrompt(promptRelease.version.toString())
+                    updates.download(promptRelease)
+                    detailId = null
+                    tab = 2
+                }, enabled = online && !updates.state.checking) { Text("Pobierz") }
+            },
+            dismissButton = {
+                ProgramTextButton(onClick = { updates.dismissPrompt(promptRelease.version.toString()) }) { Text("Później") }
+            },
+            modifier = Modifier.testTag("update-dialog"),
+        )
+    }
     booking?.let { screening ->
         val film = library.films[screening.filmId]
         ModalBottomSheet(onDismissRequest = { booking = null }, containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
@@ -272,7 +310,7 @@ private fun ErrorNotice(error: String, retry: () -> Unit, refreshing: Boolean) {
 
 @Composable
 private fun Poster(film: Film, modifier: Modifier) {
-    val candidates = remember(film.posterUrl, film.ticketPosterUrl) {
+    val candidates = remember(film.posterUrl, film.thumbnailUrl, film.ticketPosterUrl) {
         film.posterCandidates
     }
     var candidate by remember(candidates) { mutableIntStateOf(0) }
@@ -391,9 +429,10 @@ private fun FilmDetails(film: Film, library: Library, today: LocalDate, openUrl:
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CinemaInfo(library: Library, online: Boolean, refreshing: Boolean, refresh: () -> Unit,
-    openUrl: (String) -> Unit, updates: AppUpdateUi) {
+    openUrl: (String) -> Unit, updates: AppUpdateUi, theme: ThemePreference, onThemeChange: (ThemePreference) -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
         Text("Do zobaczenia w kinie.", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.primary)
         Text("Kino-Galeria Charlie", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 32.dp))
@@ -403,6 +442,28 @@ private fun CinemaInfo(library: Library, online: Boolean, refreshing: Boolean, r
         }
         ProgramTextButton(onClick = { openUrl("tel:+48426360092") }) { Text("Zadzwoń: 42 636 00 92") }
         ProgramTextButton(onClick = { openUrl("https://www.charlie.pl/") }) { Text("Otwórz stronę kina") }
+        HorizontalDivider(Modifier.padding(vertical = 24.dp))
+        Text("Wygląd", style = MaterialTheme.typography.titleLarge)
+        Text("Wybierz motyw aplikacji. Tryb ciemny używa czystej czerni OLED.",
+            style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp, bottom = 12.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ThemePreference.entries.forEach { option ->
+                val selected = theme == option
+                Surface(
+                    color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+                    contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+                    shape = RoundedCornerShape(10.dp),
+                    border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag(option.tag)
+                        .semantics { this.selected = selected }
+                        .clickable { onThemeChange(option) },
+                ) {
+                    Box(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
+                        Text(option.label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
         HorizontalDivider(Modifier.padding(vertical = 24.dp))
         Text("Repertuar pod ręką", style = MaterialTheme.typography.titleLarge)
         Text("Zapisujemy do 14 dni repertuaru, opisy i plakaty, gdy kino je udostępni. Aplikacja odświeża dane w tle, gdy pozwalają na to połączenie i ustawienia baterii telefonu.",

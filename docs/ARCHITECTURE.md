@@ -71,7 +71,7 @@ Brak pliku, nieczytelny JSON lub nieobsługiwana wersja daje obecnie pustą bibl
 
 `SyncWorker` ładuje katalog, odświeża do 14 dat i uzupełnia zasoby. Brak poprawnie odświeżonych dni lub częściowe niepowodzenie powoduje `retry`. Po uzyskaniu pierwszego dzisiejszego dnia i po zakończeniu odświeżenia UI kolejkuje `charlie-assets`: dodatkowe adresy plakatów, opisy oraz obrazy, z wymaganą siecią. `APPEND_OR_REPLACE` wykonuje te prace kolejno, aby końcowa praca uwzględniła również dni, które dopłynęły podczas pierwszej.
 
-Kolejność obrazu: pełny plakat → obraz systemu biletowego → widoczny placeholder. Nie powiększamy maleńkich miniatur głównej strony. UI i prefetch korzystają ze wspólnego ImageLoadera. Część adresów pełnych plakatów zwraca 404. Sprawdzony obraz MSI ma 260×380 px; to poprawa względem małych miniatur, bez deklaracji jakości HD. `detailsFetched` oznacza pobrany niepusty opis; obecnie poprawnie pobrane opisy nie mają osobnego terminu wygaśnięcia.
+Kolejność obrazu: pełny plakat z JSON-LD → obraz systemu biletowego → widoczny placeholder. Nie powiększamy maleńkich miniatur głównej strony. UI i prefetch korzystają ze wspólnego ImageLoadera. Część adresów pełnych plakatów zwraca 404. Sprawdzony obraz MSI ma 260×380 px; to poprawa względem małych miniatur, bez deklaracji jakości HD. `detailsFetched` oznacza pobrany niepusty opis; obecnie poprawnie pobrane opisy nie mają osobnego terminu wygaśnięcia.
 
 ## Kontrakty źródła i zakupu
 
