@@ -18,15 +18,15 @@ Kotlin · Jetpack Compose · Material 3 · Android 8.0+
 
 ## Wypróbuj aplikację
 
-**[Pobierz APK 0.1.10](https://github.com/piotrowskiadam/kino-charlie-android/releases/download/v0.1.10/Charlie-MVP-0.1.10.apk)** · [Wydanie](https://github.com/piotrowskiadam/kino-charlie-android/releases/tag/v0.1.10)
+**[Pobierz APK 0.1.11](https://github.com/piotrowskiadam/kino-charlie-android/releases/download/v0.1.11/Charlie-MVP-0.1.11.apk)** · [Wydanie](https://github.com/piotrowskiadam/kino-charlie-android/releases/tag/v0.1.11)
 
-MVP do testowania na Androidzie 8 lub nowszym. Pobierz APK na telefon i zezwól wybranej przeglądarce lub menedżerowi plików na instalację tej aplikacji. Pierwsze przygotowanie wymaga internetu; następne uruchomienia korzystają z danych na urządzeniu. APK używa podpisu testowego. Sumę SHA-256 i wyniki kontroli zawiera [raport wydania](docs/qa/2026-12-22-0.1.10.md).
+MVP do testowania na Androidzie 8 lub nowszym. Pobierz APK na telefon i zezwól wybranej przeglądarce lub menedżerowi plików na instalację tej aplikacji. Pierwsze przygotowanie wymaga internetu; następne uruchomienia korzystają z danych na urządzeniu. APK używa podpisu testowego. Sumę SHA-256 i wyniki kontroli zawiera [raport wydania](docs/qa/2026-12-24-0.1.11.md).
 
 ## Film, godzina i właściwa sala
 
 - Repertuar na dziś i do 13 kolejnych dni, o ile kino opublikowało seanse.
 - Godziny pogrupowane pod **wyraźną nazwą sali**. Ta sama godzina w różnych salach to osobne przyciski.
-- **Etykiety seansów** ze strony kina (`digital`, `napisy`, `dubbing` i inne znaczniki) widoczne przy godzinach, w zapisanych filmach, szczegółach oraz w arkuszu zakupu.
+- **Etykiety seansów** (`digital`, `napisy`, `dubbing`) oraz **wyróżnienia pokazów specjalnych** (np. *Pokaz specjalny!*, *Charlie dla dzieci*, cykle z gośćmi) z redakcyjnym bordowym paskiem widocznym w repertuarze, zapisanych filmach, szczegółach i arkuszu zakupu.
 - Wyszukiwanie także bez polskich znaków, opisy filmów i zapisane ulubione.
 - Pełne plakaty kina oraz zapasowe obrazy z systemu biletowego dopasowywane po tytule polskim lub oryginalnym.
 - Jawnie opisane wyszukiwanie tytułu w Filmweb.
@@ -92,7 +92,7 @@ Bez klucza do bazy filmów i konfiguracji backendu. [Przewodnik developmentu](do
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-Testy obejmują import prawdziwych fixture HTML, zgodność sal i biletów, dopasowanie plakatów, cache po restarcie oraz interakcje Compose. Opcjonalny test żywej strony jest oddzielony od testów deterministycznych. Rzeczywisty zakres kontroli i screenshotów opisuje [raport 0.1.10](docs/qa/2026-12-22-0.1.10.md).
+Testy obejmują import prawdziwych fixture HTML, zgodność sal i biletów, dopasowanie plakatów, cache po restarcie oraz interakcje Compose. Opcjonalny test żywej strony jest oddzielony od testów deterministycznych. Rzeczywisty zakres kontroli i screenshotów opisuje [raport 0.1.11](docs/qa/2026-12-24-0.1.11.md).
 
 ## Architektura i dalszy rozwój
 

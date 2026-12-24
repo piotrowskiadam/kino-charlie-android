@@ -111,11 +111,26 @@ class CharlieParser {
                 .filter { it.isNotEmpty() && it.length <= 32 }
                 .distinct()
                 .joinToString(" · ")
-            screenings += Screening(id, date, time, room, booking, labels)
+            val rawNote = row.parents().firstOrNull { parent ->
+                parent.tagName() == "div" &&
+                    parent.attr("style").replace(" ", "").lowercase(Locale.ROOT).contains("background-color:#d8d8d8")
+            }?.selectFirst("center")?.text()?.replace('\u00A0', ' ')?.replace(Regex("\\s+"), " ")?.trim().orEmpty()
+            val note = formatSpecialNote(rawNote)
+            screenings += Screening(id, date, time, room, booking, labels, note)
         }
         // A structural change must not silently replace a useful cache with an empty day.
         require(screenings.size >= structured.size) { "Some screenings could not be read" }
         return ScheduleDay(date, films.values.toList(), screenings.distinctBy { it.key }
             .sortedBy { it.time }, fetchedAt)
+    }
+
+    private fun formatSpecialNote(raw: String): String {
+        if (raw.isBlank()) return ""
+        val pl = Locale.forLanguageTag("pl")
+        if (raw.none { it.isLetter() } || raw != raw.uppercase(pl)) return raw
+        return raw.lowercase(pl)
+            .replaceFirstChar { it.titlecase(pl) }
+            .replace(Regex("\\bcharlie\\b"), "Charlie")
+            .replace(Regex("\\bdkf\\b"), "DKF")
     }
 }

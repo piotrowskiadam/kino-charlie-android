@@ -118,4 +118,24 @@ class CharlieParserTest {
         val mismatched = parser.ticketPosters(msiHtml.replace("&#193;rva", "Zupełnie inny film"), day)
         assertNull(mismatched[budapeszt.id])
     }
+
+    @Test fun `special screening banner notes are extracted and formatted without affecting regular screenings`() {
+        val html = javaClass.getResource("/schedule-2026-12-22.html")!!.readText(charset("ISO-8859-2"))
+        val parser = CharlieParser()
+        val day = parser.parseDay(html, LocalDate.parse("2026-12-22"), 100L)
+
+        val sekretyId = day.films.single { it.title == "Sekrety i kłamstwa" }.id
+        assertEquals("Pokaz specjalny!", day.screenings.single { it.filmId == sekretyId }.note)
+
+        val pikkuliId = day.films.single { it.title == "Pikkuli i Świąteczny Renifer" }.id
+        assertEquals("Charlie dla dzieci, bilet dla dziecka - 18 zł",
+            day.screenings.first { it.filmId == pikkuliId && it.room == "Klubowa" }.note)
+
+        val budapesztId = day.films.single { it.title == "Budapeszt 1957" }.id
+        assertTrue(day.screenings.filter { it.filmId == budapesztId }.all { it.note.isEmpty() })
+
+        val mixedCase = parser.parseDay(html.replace("POKAZ SPECJALNY!", "Kino z Dianą Dąbrowską"),
+            LocalDate.parse("2026-12-22"), 100L)
+        assertEquals("Kino z Dianą Dąbrowską", mixedCase.screenings.single { it.filmId == sekretyId }.note)
+    }
 }

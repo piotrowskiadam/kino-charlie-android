@@ -253,6 +253,9 @@ fun CharlieApp(library: Library, refreshing: Boolean, error: String?, online: Bo
                 Text("Sala ${screening.room}", style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(top = 8.dp).testTag("selected-room"))
+                if (screening.note.isNotBlank()) {
+                    SpecialScreeningCallout(screening.note, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).testTag("selected-note"))
+                }
                 if (screening.labels.isNotEmpty()) {
                     ScreeningLabels(screening.labels, modifier = Modifier.padding(top = 8.dp).testTag("selected-labels"))
                 }
@@ -336,15 +339,32 @@ private fun FilmRow(film: Film, screenings: List<Screening>, open: () -> Unit, b
                     modifier = Modifier.padding(top = 3.dp))
                 val meta = listOf(film.production, if (film.durationMinutes > 0) "${film.durationMinutes} min" else "").filter { it.isNotBlank() }.joinToString(" · ")
                 if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val sharedNote = screenings.map { it.note }.distinct().singleOrNull().orEmpty()
+                if (sharedNote.isNotBlank()) {
+                    SpecialScreeningCallout(sharedNote, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("note-${film.id}"))
+                }
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 8.dp)) {
                     screenings.groupBy { it.room }.forEach { (room, roomScreenings) ->
                         val distinctLabels = roomScreenings.map { it.labels }.distinct()
                         val sharedLabels = distinctLabels.singleOrNull().orEmpty()
                         val mixedLabels = distinctLabels.size > 1
+                        val roomNotes = roomScreenings.map { it.note }.distinct()
+                        val roomSharedNote = if (sharedNote.isBlank()) roomNotes.singleOrNull().orEmpty() else ""
+                        val mixedRoomNotes = sharedNote.isBlank() && roomNotes.size > 1
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("Sala $room", style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.testTag("room-${film.id}-$room"))
+                            if (roomSharedNote.isNotBlank()) {
+                                SpecialScreeningCallout(roomSharedNote, modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
+                                    .testTag("note-${film.id}-$room"))
+                            } else if (mixedRoomNotes) {
+                                roomScreenings.filter { it.note.isNotBlank() }.forEach { special ->
+                                    SpecialScreeningCallout("${special.time} · ${special.note}",
+                                        modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
+                                            .testTag("note-${special.key}"))
+                                }
+                            }
                             if (sharedLabels.isNotEmpty()) {
                                 ScreeningLabels(sharedLabels, modifier = Modifier.padding(bottom = 2.dp)
                                     .testTag("labels-${film.id}-$room"))
@@ -354,6 +374,7 @@ private fun FilmRow(film: Film, screenings: List<Screening>, open: () -> Unit, b
                                     val timeLabel = (if (includeDate) screening.date.format(DateTimeFormatter.ofPattern("dd.MM")) + " · " else "") + screening.time
                                     val description = buildString {
                                         append("${screening.time}, sala ${screening.room}")
+                                        if (screening.note.isNotBlank()) append(", ${screening.note}")
                                         if (screening.labels.isNotEmpty()) append(", ${screening.labels.joinToString(", ")}")
                                     }
                                     OutlinedButton(onClick = { book(screening) }, shape = RoundedCornerShape(10.dp),
@@ -415,6 +436,9 @@ private fun FilmDetails(film: Film, library: Library, today: LocalDate, openUrl:
                     color = MaterialTheme.colorScheme.primary) },
                 supportingContent = {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (screening.note.isNotBlank()) {
+                            SpecialScreeningCallout(screening.note, modifier = Modifier.fillMaxWidth().testTag("detail-note-${screening.key}"))
+                        }
                         Text("${screening.date.format(DateLabel).sentenceCase()} · ${screening.time}")
                         if (screening.labels.isNotEmpty()) {
                             ScreeningLabels(screening.labels, modifier = Modifier.testTag("detail-labels-${screening.key}"))
@@ -493,6 +517,39 @@ private fun EmptyState(icon: ImageVector, title: String, description: String, ac
         Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 8.dp))
         if (action != null) ProgramTextButton(onClick = onAction, modifier = Modifier.padding(top = 12.dp)) { Text(action) }
+    }
+}
+
+@Composable
+private fun SpecialScreeningCallout(note: String, modifier: Modifier = Modifier) {
+    if (note.isBlank()) return
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shape = RoundedCornerShape(topEnd = 6.dp, bottomEnd = 6.dp),
+        modifier = modifier,
+    ) {
+        Row(modifier = Modifier.height(IntrinsicSize.Min), verticalAlignment = Alignment.Top) {
+            Box(Modifier.width(3.dp).fillMaxHeight().background(MaterialTheme.colorScheme.primaryContainer))
+            Row(
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                Icon(
+                    Icons.Outlined.AutoAwesome,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.padding(top = 1.dp).size(14.dp),
+                )
+                Text(
+                    note,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
     }
 }
 

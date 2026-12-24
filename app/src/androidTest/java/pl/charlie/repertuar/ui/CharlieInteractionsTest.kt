@@ -374,4 +374,28 @@ class CharlieInteractionsTest {
         compose.onNodeWithText("Pobierz").performClick()
         compose.runOnIdle { assertEquals(release, downloaded) }
     }
+
+    @Test fun specialScreeningCalloutShowsOnScheduleDetailsAndCheckoutSheet() {
+        val special = Screening("one", today, "19:00", "Studyjna",
+            "https://bilety.charlie.pl/MSI/?event_id=1", "digital · napisy", "Kino z Dianą Dąbrowską")
+        val library = Library(
+            days = mapOf(today to ScheduleDay(today, listOf(film), listOf(special), 1_000L)),
+            films = mapOf("one" to film),
+        )
+        compose.setContent { CharlieTheme {
+            CharlieApp(library, false, null, true, {}, {}, {}, {}, today)
+        } }
+        compose.onNodeWithTag("note-one", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Kino z Dianą Dąbrowską", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithTag("screening-$today|19:00|one|Studyjna")
+            .assertContentDescriptionEquals("19:00, sala Studyjna, Kino z Dianą Dąbrowską, digital, napisy")
+
+        compose.onNodeWithTag("screening-$today|19:00|one|Studyjna").performClick()
+        compose.onNodeWithTag("selected-note", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("Wróć do przeglądania").performClick()
+
+        compose.onNodeWithTag("film-one").performScrollTo().performClick()
+        compose.onNodeWithTag("film-details").performScrollToNode(hasTestTag("detail-note-$today|19:00|one|Studyjna"))
+        compose.onNodeWithTag("detail-note-$today|19:00|one|Studyjna", useUnmergedTree = true).assertIsDisplayed()
+    }
 }

@@ -24,6 +24,7 @@ object LibraryJson {
             put("screenings", JSONArray(day.screenings.map { screening -> JSONObject().apply {
                 put("film", screening.filmId); put("time", screening.time); put("room", screening.room)
                 put("booking", screening.bookingUrl); put("version", screening.version)
+                if (screening.note.isNotBlank()) put("note", screening.note)
             } }))
         } }))
     }.toString()
@@ -45,7 +46,7 @@ object LibraryJson {
                 day.getJSONArray("screenings").objects().map { screening ->
                     Screening(screening.getString("film"), date, screening.getString("time"),
                         screening.getString("room"), SourceLinks.booking(screening.optString("booking")),
-                        screening.optString("version"))
+                        screening.optString("version"), screening.optString("note"))
                 }, day.getLong("fetchedAt"))
         }.associateBy { it.date }
         val saved = root.getJSONArray("saved")

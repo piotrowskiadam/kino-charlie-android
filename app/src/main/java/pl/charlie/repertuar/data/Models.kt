@@ -27,6 +27,7 @@ data class Screening(
     val room: String,
     val bookingUrl: String = "",
     val version: String = "",
+    val note: String = "",
 ) {
     val key: String get() = "$date|$time|$filmId|$room"
     val labels: List<String>
