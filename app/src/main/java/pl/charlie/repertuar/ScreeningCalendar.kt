@@ -5,6 +5,7 @@ import android.provider.CalendarContract
 import android.provider.CalendarContract.Events
 import pl.charlie.repertuar.data.Film
 import pl.charlie.repertuar.data.Screening
+import pl.charlie.repertuar.data.SourceLinks
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeParseException
@@ -24,9 +25,11 @@ internal fun screeningCalendarIntent(film: Film, screening: Screening): Intent? 
     val filmTitle = if (year == null) film.title else "${film.title} ($year)"
     val features = (listOf(screening.note.trim()) + screening.labels).filter { it.isNotBlank() }.distinct()
     val title = (listOf(filmTitle) + features).joinToString(" · ")
+    val bookingUrl = SourceLinks.booking(screening.bookingUrl)
     val description = buildList {
         if (screening.room.isNotBlank()) add("Sala ${screening.room}")
         if (features.isNotEmpty()) add("Informacje o pokazie: ${features.joinToString(" · ")}")
+        if (bookingUrl.isNotEmpty()) add("Kup bilety:\n$bookingUrl")
         if (film.description.isNotBlank()) add(film.description.trim())
     }.joinToString("\n\n")
 

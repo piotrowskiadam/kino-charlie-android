@@ -18,9 +18,9 @@ Kotlin · Jetpack Compose · Material 3 · Android 8.0+
 
 ## Wypróbuj aplikację
 
-**[Pobierz APK 0.1.12](https://github.com/piotrowskiadam/kino-charlie-android/releases/download/v0.1.12/Charlie-MVP-0.1.12.apk)** · [Wydanie](https://github.com/piotrowskiadam/kino-charlie-android/releases/tag/v0.1.12)
+**[Pobierz APK 0.1.13](https://github.com/piotrowskiadam/kino-charlie-android/releases/download/v0.1.13/Charlie-MVP-0.1.13.apk)** · [Wydanie](https://github.com/piotrowskiadam/kino-charlie-android/releases/tag/v0.1.13)
 
-MVP do testowania na Androidzie 8 lub nowszym. Pobierz APK na telefon i zezwól wybranej przeglądarce lub menedżerowi plików na instalację tej aplikacji. Pierwsze przygotowanie wymaga internetu; następne uruchomienia korzystają z danych na urządzeniu. APK używa podpisu testowego. Sumę SHA-256 i wyniki kontroli zawiera [raport wydania](docs/qa/2026-12-31-0.1.12.md).
+MVP do testowania na Androidzie 8 lub nowszym. Pobierz APK na telefon i zezwól wybranej przeglądarce lub menedżerowi plików na instalację tej aplikacji. Pierwsze przygotowanie wymaga internetu; następne uruchomienia korzystają z danych na urządzeniu. APK używa podpisu testowego. Sumę SHA-256 i wyniki kontroli zawiera [raport wydania](docs/qa/2026-12-31-0.1.13.md).
 
 ## Film, godzina i właściwa sala
 
@@ -35,7 +35,7 @@ MVP do testowania na Androidzie 8 lub nowszym. Pobierz APK na telefon i zezwól 
 
 Zakup otwiera **dokładny link wybranego seansu** w karcie przeglądarki. Wybór miejsc, ceny, dostępność i płatność obsługuje strona kina. Aplikacja nie przetwarza płatności.
 
-Po wybraniu godziny możesz też wybrać **Dodaj do kalendarza**. Edytor wydarzenia uzupełni tytuł filmu, rok i cechy pokazu, jeśli są dostępne, oraz wybrany termin, adres Kina Charlie, salę i pobrany opis filmu. Zapis zatwierdzasz w Kalendarzu Google lub w innym kalendarzu zainstalowanym na telefonie.
+Po wybraniu godziny możesz też wybrać **Dodaj do kalendarza**. Edytor wydarzenia uzupełni tytuł filmu, rok i cechy pokazu, jeśli są dostępne, oraz wybrany termin, adres Kina Charlie, salę i pobrany opis filmu. Jeśli kino udostępniło adres zakupu, znajdziesz go w opisie pod „Kup bilety”. Zapis zatwierdzasz w Kalendarzu Google lub w innym kalendarzu zainstalowanym na telefonie.
 
 ## Repertuar zostaje z Tobą
 

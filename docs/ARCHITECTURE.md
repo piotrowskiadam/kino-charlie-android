@@ -91,6 +91,8 @@ Etykiety seansów publikowane przez kino (np. `digital`, `napisy`, `dubbing`) s�
 
 Eksport do kalendarza składa dane z wybranego `Screening` i bieżącego `Film`. `ScreeningCalendar.kt` buduje intencję Androida `ACTION_INSERT`, a `MainActivity` otwiera edytor. Czas seansu jest interpretowany w strefie `Europe/Warsaw`. Zapisywanie wydarzenia i synchronizację obsługuje wybrany kalendarz. [Specyfikacja](specs/screening-calendar.md).
 
+Link do biletów w opisie wydarzenia pochodzi z `Screening.bookingUrl` i przechodzi tę samą walidację `SourceLinks.booking` co przycisk kasy.
+
 Zmianę struktury strony zaczynamy od nowego rzeczywistego fixture i regresji parsera. Zmiana trwałego stanu wymaga testu ponownego otwarcia oraz nieudanej synchronizacji przez publiczne API repozytorium. Zmiany stanów i nawigacji pokrywamy testami Compose. Polecenia i zakres kontroli przed wydaniem: [Development](DEVELOPMENT.md). Historia wyników MVP: [QA](QA.md).
 
 ## Wydania i aktualizacje aplikacji

@@ -269,11 +269,13 @@ class CharlieInteractionsTest {
         compose.runOnIdle { assertEquals("https://bilety.charlie.pl/MSI/?event_id=1", selected?.bookingUrl) }
     }
 
-    @Test fun calendarButtonPreparesExactScreeningOfflineEvenWithoutTicketLink() {
+    @Test fun calendarButtonIncludesTheSelectedRoomsTicketLinkEvenOffline() {
         val item = film.copy(production = "Polska 2025", description = "Autorski opis filmu.")
-        val otherRoom = Screening(item.id, today, "13:45", "Studyjna", version = "napisy")
+        val otherRoom = Screening(item.id, today, "13:45", "Studyjna",
+            bookingUrl = "https://bilety.charlie.pl/MSI/?event_id=1", version = "napisy")
+        val ticketLink = "https://bilety.charlie.pl/MSI/?event_id=2"
         val selected = otherRoom.copy(room = "Klubowa", version = "digital · dubbing",
-            note = "Pokaz specjalny z udziałem gości")
+            bookingUrl = ticketLink, note = "Pokaz specjalny z udziałem gości")
         val library = Library(films = mapOf(item.id to item), days = mapOf(today to ScheduleDay(
             today, listOf(item), listOf(otherRoom, selected), 1_000L)))
         var editor: Intent? = null
@@ -293,7 +295,8 @@ class CharlieInteractionsTest {
             assertEquals("Lalka (2025) · Pokaz specjalny z udziałem gości · digital · dubbing",
                 intent.getStringExtra(Events.TITLE))
             assertEquals("Kino Charlie, ul. Piotrkowska 203/205, 90-451 Łódź", intent.getStringExtra(Events.EVENT_LOCATION))
-            assertEquals("Sala Klubowa\n\nInformacje o pokazie: Pokaz specjalny z udziałem gości · digital · dubbing\n\nAutorski opis filmu.",
+            assertEquals("Sala Klubowa\n\nInformacje o pokazie: Pokaz specjalny z udziałem gości · digital · dubbing" +
+                "\n\nKup bilety:\n$ticketLink\n\nAutorski opis filmu.",
                 intent.getStringExtra(Events.DESCRIPTION))
             assertEquals(Instant.parse("2026-10-30T12:45:00Z").toEpochMilli(),
                 intent.getLongExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, -1))
@@ -302,11 +305,14 @@ class CharlieInteractionsTest {
         }
     }
 
-    @Test fun calendarDraftOmitsUnpublishedYearAndEndTime() {
-        val intent = checkNotNull(screeningCalendarIntent(second, Screening(second.id, today, "15:00", "Zielona")))
-        assertEquals(second.title, intent.getStringExtra(Events.TITLE))
-        assertEquals("Sala Zielona", intent.getStringExtra(Events.DESCRIPTION))
-        assertFalse(intent.hasExtra(CalendarContract.EXTRA_EVENT_END_TIME))
+    @Test fun calendarDraftOmitsMissingDetailsAndInvalidTicketLinks() {
+        val screening = Screening(second.id, today, "15:00", "Zielona")
+        for (link in listOf("", "https://example.com/tickets")) {
+            val intent = checkNotNull(screeningCalendarIntent(second, screening.copy(bookingUrl = link)))
+            assertEquals(second.title, intent.getStringExtra(Events.TITLE))
+            assertEquals("Sala Zielona", intent.getStringExtra(Events.DESCRIPTION))
+            assertFalse(intent.hasExtra(CalendarContract.EXTRA_EVENT_END_TIME))
+        }
     }
 
     @Test fun changingCinemaDateAfterMidnightUpdatesTheSelectedDay() {
