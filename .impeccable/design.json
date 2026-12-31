@@ -834,6 +834,11 @@
       "css": ".ds-checkout{background:#742D3A;color:#fff;border:0;border-radius:999px;min-height:52px;padding:12px 24px;font:500 14px sans-serif}.ds-checkout:active{background:#52212C}.ds-checkout:disabled{opacity:.38}.ds-time:focus-visible,.ds-checkout:focus-visible,.ds-day:focus-visible,.ds-nav button:focus-visible{outline:2px solid #000000;outline-offset:3px}"
     },
     {
+      "name": "Add to calendar",
+      "kind": "button",
+      "description": "Full-width outlined action below checkout in the screening sheet. Blue #3B82E8 border and 20dp calendar icon, monochrome label and 48dp minimum touch target. Opens a prefilled calendar editor using the selected screening."
+    },
+    {
       "name": "Day selection",
       "kind": "chip",
       "refersTo": "date-selected",

@@ -26,6 +26,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import pl.charlie.repertuar.data.SourceLinks
+import pl.charlie.repertuar.data.Film
+import pl.charlie.repertuar.data.Screening
 import pl.charlie.repertuar.ui.*
 
 class MainActivity : ComponentActivity() {
@@ -77,8 +79,25 @@ class MainActivity : ComponentActivity() {
                     { screening -> SourceLinks.booking(screening.bookingUrl).takeIf { it.isNotBlank() }?.let(::open) },
                     ::open, today, startup, AppUpdateUi(updates, model::checkUpdates, model::downloadUpdate,
                         download, ::installUpdate, model::cancelDownload, dismissedUpdate, model::dismissUpdatePrompt),
-                    theme, model::setTheme)
+                    theme, model::setTheme, onAddToCalendar = ::openCalendar)
             }
+        }
+    }
+
+    private fun openCalendar(film: Film, screening: Screening): String? {
+        val intent = screeningCalendarIntent(film, screening)
+            ?: return "Nieprawidłowa godzina seansu. Odśwież repertuar i spróbuj ponownie."
+        try {
+            startActivity(Intent(intent).setPackage("com.google.android.calendar"))
+            return null
+        } catch (_: ActivityNotFoundException) {
+            // Let Android choose an installed calendar that accepts the event.
+        }
+        return try {
+            startActivity(intent)
+            null
+        } catch (_: ActivityNotFoundException) {
+            "Zainstaluj Kalendarz Google lub inną aplikację kalendarza, aby dodać seans."
         }
     }
 

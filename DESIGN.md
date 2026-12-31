@@ -235,6 +235,8 @@ A full-width, single-line outlined field uses the search corner token, a search 
 
 A factual label pairs cache age or connection state with an outlined status icon; refresh shows a small progress indicator. Errors retain cached content and offer retry. Detail screening rows use primary titleMedium room names above the date and time. The standard Material modal sheet lists the film and date/time, then emphasizes the selected room with primary titleLarge before the online-purchase explanation and checkout action. Keep offline and missing-link states explicit.
 
+“Dodaj do kalendarza” sits 8dp below the checkout controls. It uses a full-width outlined pill with a minimum 48dp touch target, a 1dp blue (`#3B82E8`) stroke and a 20dp calendar icon in the same blue. The label uses the monochrome foreground in both themes. The button stays available offline. If the editor cannot open, the sheet shows a message beneath the button.
+
 ### Welcome and cinema identity
 
 Read local cache before choosing a first-run surface; returning cached users see their program directly. With no cache, use the same paper surface, official 104dp-high mark, Literata headline, native body text and an honest indeterminate preparation indicator. Center a scrollable column capped at 480dp, with 24dp safe gutters and 32/12dp grouping gaps. No forced duration, invented percentage or blocking animation. Release today immediately after its valid snapshot, including a published empty day; future days continue in the background. First-use failure has an explicit connection/import message and a 52dp-minimum retry action.

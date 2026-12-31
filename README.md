@@ -18,9 +18,9 @@ Kotlin · Jetpack Compose · Material 3 · Android 8.0+
 
 ## Wypróbuj aplikację
 
-**[Pobierz APK 0.1.11](https://github.com/piotrowskiadam/kino-charlie-android/releases/download/v0.1.11/Charlie-MVP-0.1.11.apk)** · [Wydanie](https://github.com/piotrowskiadam/kino-charlie-android/releases/tag/v0.1.11)
+**[Pobierz APK 0.1.12](https://github.com/piotrowskiadam/kino-charlie-android/releases/download/v0.1.12/Charlie-MVP-0.1.12.apk)** · [Wydanie](https://github.com/piotrowskiadam/kino-charlie-android/releases/tag/v0.1.12)
 
-MVP do testowania na Androidzie 8 lub nowszym. Pobierz APK na telefon i zezwól wybranej przeglądarce lub menedżerowi plików na instalację tej aplikacji. Pierwsze przygotowanie wymaga internetu; następne uruchomienia korzystają z danych na urządzeniu. APK używa podpisu testowego. Sumę SHA-256 i wyniki kontroli zawiera [raport wydania](docs/qa/2026-12-24-0.1.11.md).
+MVP do testowania na Androidzie 8 lub nowszym. Pobierz APK na telefon i zezwól wybranej przeglądarce lub menedżerowi plików na instalację tej aplikacji. Pierwsze przygotowanie wymaga internetu; następne uruchomienia korzystają z danych na urządzeniu. APK używa podpisu testowego. Sumę SHA-256 i wyniki kontroli zawiera [raport wydania](docs/qa/2026-12-31-0.1.12.md).
 
 ## Film, godzina i właściwa sala
 
@@ -34,6 +34,8 @@ MVP do testowania na Androidzie 8 lub nowszym. Pobierz APK na telefon i zezwól 
 <p align="center"><img src="docs/screenshots/0.1.5/wybor-sali.png" width="260" alt="Wybrany seans z wyróżnioną nazwą sali przed przejściem do kasy"></p>
 
 Zakup otwiera **dokładny link wybranego seansu** w karcie przeglądarki. Wybór miejsc, ceny, dostępność i płatność obsługuje strona kina. Aplikacja nie przetwarza płatności.
+
+Po wybraniu godziny możesz też wybrać **Dodaj do kalendarza**. Edytor wydarzenia uzupełni tytuł filmu, rok i cechy pokazu, jeśli są dostępne, oraz wybrany termin, adres Kina Charlie, salę i pobrany opis filmu. Zapis zatwierdzasz w Kalendarzu Google lub w innym kalendarzu zainstalowanym na telefonie.
 
 ## Repertuar zostaje z Tobą
 
@@ -92,7 +94,7 @@ Bez klucza do bazy filmów i konfiguracji backendu. [Przewodnik developmentu](do
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-Testy obejmują import prawdziwych fixture HTML, zgodność sal i biletów, dopasowanie plakatów, cache po restarcie oraz interakcje Compose. Opcjonalny test żywej strony jest oddzielony od testów deterministycznych. Rzeczywisty zakres kontroli i screenshotów opisuje [raport 0.1.11](docs/qa/2026-12-24-0.1.11.md).
+Testy obejmują import prawdziwych fixture HTML, zgodność sal i biletów, dopasowanie plakatów, cache po restarcie oraz interakcje Compose. Opcjonalny test żywej strony jest oddzielony od testów deterministycznych. Rzeczywisty zakres kontroli opisuje [raport 0.1.12](docs/qa/2026-12-31-0.1.12.md).
 
 ## Architektura i dalszy rozwój
 

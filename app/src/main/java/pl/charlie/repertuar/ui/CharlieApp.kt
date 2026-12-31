@@ -19,6 +19,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -38,6 +39,7 @@ import java.util.Locale
 
 private val Polish = Locale.forLanguageTag("pl")
 private val DateLabel = DateTimeFormatter.ofPattern("EEEE, d MMMM", Polish)
+private val CalendarBlue = Color(0xFF3B82E8)
 private fun String.sentenceCase() = replaceFirstChar { it.titlecase(Polish) }
 private fun String.searchKey() = Normalizer.normalize(lowercase(Polish).replace('ł', 'l'), Normalizer.Form.NFD)
     .replace(Regex("\\p{M}+"), "")
@@ -48,7 +50,8 @@ fun CharlieApp(library: Library, refreshing: Boolean, error: String?, online: Bo
     onRefresh: () -> Unit, onSave: (String) -> Unit, onBook: (Screening) -> Unit,
     onOpenUrl: (String) -> Unit, today: LocalDate, startupPhase: StartupPhase = StartupPhase.Ready,
     updates: AppUpdateUi = AppUpdateUi(), theme: ThemePreference = ThemePreference.System,
-    onThemeChange: (ThemePreference) -> Unit = {}) {
+    onThemeChange: (ThemePreference) -> Unit = {},
+    onAddToCalendar: (Film, Screening) -> String? = { _, _ -> null }) {
     if (startupPhase == StartupPhase.CheckingCache) {
         Surface(Modifier.fillMaxSize().testTag("startup-cache")) {
             Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.Center) { CinemaLogo() }
@@ -245,6 +248,7 @@ fun CharlieApp(library: Library, refreshing: Boolean, error: String?, online: Bo
     }
     booking?.let { screening ->
         val film = library.films[screening.filmId]
+        var calendarError by remember(screening.key) { mutableStateOf<String?>(null) }
         ModalBottomSheet(onDismissRequest = { booking = null }, containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp).verticalScroll(rememberScrollState())) {
                 Text(film?.title.orEmpty(), style = MaterialTheme.typography.headlineSmall)
@@ -267,7 +271,27 @@ fun CharlieApp(library: Library, refreshing: Boolean, error: String?, online: Bo
                 }
                 if (screening.bookingUrl.isBlank()) Text("Kino nie udostępniło linku do zakupu tego seansu.",
                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 12.dp))
-                ProgramTextButton(onClick = { booking = null }, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("Wróć do przeglądania") }
+                if (film != null) {
+                    Spacer(Modifier.height(8.dp))
+                    ProgramOutlinedButton(
+                        onClick = { calendarError = onAddToCalendar(film, screening) },
+                        modifier = Modifier.fillMaxWidth(),
+                        outlineColor = CalendarBlue,
+                    ) {
+                        Icon(Icons.Outlined.CalendarToday, null, Modifier.size(20.dp), tint = CalendarBlue)
+                        Spacer(Modifier.width(10.dp))
+                        Text("Dodaj do kalendarza")
+                    }
+                    calendarError?.let { message ->
+                        Text(message, style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite })
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                ProgramTextButton(onClick = { booking = null },
+                    modifier = Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp)) {
+                    Text("Wróć do przeglądania")
+                }
             }
         }
     }

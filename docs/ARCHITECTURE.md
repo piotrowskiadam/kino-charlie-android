@@ -89,6 +89,8 @@ Sala jest istotną informacją wyboru seansu, zapisaną w istniejącym `Screenin
 
 Etykiety seansów publikowane przez kino (np. `digital`, `napisy`, `dubbing`) są odczytywane przez `CharlieParser` ze znaczników `span[title]` w komórce tytułu filmu i zapisywane w istniejącym polu `Screening.version` (rozdzielone ` · `), bez zmiany wersji schematu `library.json` (v1). `Screening.labels` udostępnia je jako listę dla spójnej prezentacji w repertuarze, zapisanych filmach, szczegółach i arkuszu zakupu. Wymagania: [Etykiety seansów](specs/screening-labels.md). Wyróżnione nagłówki pokazów specjalnych (`div` z `background-color: #d8d8d8` i `<center>`) są zapisywane w opcjonalnym polu `Screening.note` (zgodnym wstecz z JSON v1) i wyświetlane komponentem `SpecialScreeningCallout`.
 
+Eksport do kalendarza składa dane z wybranego `Screening` i bieżącego `Film`. `ScreeningCalendar.kt` buduje intencję Androida `ACTION_INSERT`, a `MainActivity` otwiera edytor. Czas seansu jest interpretowany w strefie `Europe/Warsaw`. Zapisywanie wydarzenia i synchronizację obsługuje wybrany kalendarz. [Specyfikacja](specs/screening-calendar.md).
+
 Zmianę struktury strony zaczynamy od nowego rzeczywistego fixture i regresji parsera. Zmiana trwałego stanu wymaga testu ponownego otwarcia oraz nieudanej synchronizacji przez publiczne API repozytorium. Zmiany stanów i nawigacji pokrywamy testami Compose. Polecenia i zakres kontroli przed wydaniem: [Development](DEVELOPMENT.md). Historia wyników MVP: [QA](QA.md).
 
 ## Wydania i aktualizacje aplikacji

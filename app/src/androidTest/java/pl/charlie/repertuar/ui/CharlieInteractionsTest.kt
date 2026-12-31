@@ -1,5 +1,8 @@
 package pl.charlie.repertuar.ui
 
+import android.content.Intent
+import android.provider.CalendarContract
+import android.provider.CalendarContract.Events
 import androidx.compose.runtime.*
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -7,9 +10,11 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.Assert.*
 import pl.charlie.repertuar.StartupPhase
+import pl.charlie.repertuar.screeningCalendarIntent
 import pl.charlie.repertuar.data.*
 import pl.charlie.repertuar.updates.*
 import java.time.LocalDate
+import java.time.Instant
 
 class CharlieInteractionsTest {
     @get:Rule val compose = createComposeRule()
@@ -262,6 +267,46 @@ class CharlieInteractionsTest {
         compose.onNodeWithTag("screening-${today}|13:45|one|Studyjna").performClick()
         compose.onNodeWithText("Przejdź do kasy kina").performClick()
         compose.runOnIdle { assertEquals("https://bilety.charlie.pl/MSI/?event_id=1", selected?.bookingUrl) }
+    }
+
+    @Test fun calendarButtonPreparesExactScreeningOfflineEvenWithoutTicketLink() {
+        val item = film.copy(production = "Polska 2025", description = "Autorski opis filmu.")
+        val otherRoom = Screening(item.id, today, "13:45", "Studyjna", version = "napisy")
+        val selected = otherRoom.copy(room = "Klubowa", version = "digital · dubbing",
+            note = "Pokaz specjalny z udziałem gości")
+        val library = Library(films = mapOf(item.id to item), days = mapOf(today to ScheduleDay(
+            today, listOf(item), listOf(otherRoom, selected), 1_000L)))
+        var editor: Intent? = null
+        compose.setContent { CharlieTheme(dark = true) {
+            CharlieApp(library, false, null, false, {}, {}, { fail("Calendar action opened checkout") }, {}, today,
+                onAddToCalendar = { film, screening ->
+                    editor = screeningCalendarIntent(film, screening)
+                    null
+                })
+        } }
+        compose.onNodeWithTag("screening-${selected.key}").performScrollTo().performClick()
+        compose.onNodeWithText("Dodaj do kalendarza").performScrollTo().assertIsEnabled().performClick()
+        compose.runOnIdle {
+            val intent = checkNotNull(editor)
+            assertEquals(Intent.ACTION_INSERT, intent.action)
+            assertEquals(Events.CONTENT_URI, intent.data)
+            assertEquals("Lalka (2025) · Pokaz specjalny z udziałem gości · digital · dubbing",
+                intent.getStringExtra(Events.TITLE))
+            assertEquals("Kino Charlie, ul. Piotrkowska 203/205, 90-451 Łódź", intent.getStringExtra(Events.EVENT_LOCATION))
+            assertEquals("Sala Klubowa\n\nInformacje o pokazie: Pokaz specjalny z udziałem gości · digital · dubbing\n\nAutorski opis filmu.",
+                intent.getStringExtra(Events.DESCRIPTION))
+            assertEquals(Instant.parse("2026-10-30T12:45:00Z").toEpochMilli(),
+                intent.getLongExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, -1))
+            assertEquals(Instant.parse("2026-10-30T15:27:00Z").toEpochMilli(),
+                intent.getLongExtra(CalendarContract.EXTRA_EVENT_END_TIME, -1))
+        }
+    }
+
+    @Test fun calendarDraftOmitsUnpublishedYearAndEndTime() {
+        val intent = checkNotNull(screeningCalendarIntent(second, Screening(second.id, today, "15:00", "Zielona")))
+        assertEquals(second.title, intent.getStringExtra(Events.TITLE))
+        assertEquals("Sala Zielona", intent.getStringExtra(Events.DESCRIPTION))
+        assertFalse(intent.hasExtra(CalendarContract.EXTRA_EVENT_END_TIME))
     }
 
     @Test fun changingCinemaDateAfterMidnightUpdatesTheSelectedDay() {
