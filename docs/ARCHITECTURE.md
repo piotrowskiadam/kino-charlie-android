@@ -75,7 +75,7 @@ Kolejność obrazu: pełny plakat z JSON-LD → obraz systemu biletowego → wid
 
 ## Kontrakty źródła i zakupu
 
-Parser łączy wiersz HTML zawierający film, salę, godzinę i bilet z odpowiednim `ScreeningEvent`. Dane strukturalne dostarczają m.in. pełny plakat, reżysera i czas trwania. Nagłówek musi odpowiadać żądanej dacie; rozbieżność liczby odczytanych seansów względem danych strukturalnych odrzuca import. Dekodowanie HTTP/meta charset obsługuje starsze ISO-8859-2. HTML pozostaje w warstwie danych i nie jest renderowany jako interfejs aplikacji.
+Parser łączy wiersz HTML zawierający film, salę, godzinę i bilet z odpowiednim `ScreeningEvent`. Dane strukturalne dostarczają m.in. pełny plakat, reżysera i czas trwania. Nagłówek musi odpowiadać żądanej dacie (standardowe `<h1>Repertuar <data></h1>` albo dzisiejszy wariant `<b>/<strong>` z datą potwierdzoną w `<title>`, przy odrzucaniu strony głównej i stron z inną datą); rozbieżność liczby odczytanych seansów względem danych strukturalnych odrzuca import. Dekodowanie HTTP/meta charset obsługuje starsze ISO-8859-2. HTML pozostaje w warstwie danych i nie jest renderowany jako interfejs aplikacji.
 
 `SourceLinks` dopuszcza HTTPS, właściwy host, brak danych logowania w URL i domyślny port HTTPS. Główny katalog i plakaty pochodzą z `charlie.pl` lub `www.charlie.pl`; `bilety.charlie.pl` dostarcza zakup oraz ograniczoną listę i obrazy MSI opisane poniżej. Dokładny adres seansu pochodzi z importu. ViewModel nie przetwarza płatności. Filmweb jest osobno konstruowanym, jawnie opisanym wyszukiwaniem po tytule.
 

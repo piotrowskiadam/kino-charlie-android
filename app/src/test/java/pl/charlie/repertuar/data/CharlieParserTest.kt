@@ -138,4 +138,23 @@ class CharlieParserTest {
             LocalDate.parse("2026-12-22"), 100L)
         assertEquals("Kino z Dianą Dąbrowską", mixedCase.screenings.single { it.filmId == sekretyId }.note)
     }
+
+    @Test fun `today schedule page without h1 heading is accepted while homepage and wrong date are rejected`() {
+        val html = javaClass.getResource("/schedule-2027-01-01.html")!!.readText(charset("ISO-8859-2"))
+        val parser = CharlieParser()
+        val day = parser.parseDay(html, LocalDate.parse("2027-01-01"), 100L)
+        assertEquals(26, day.screenings.size)
+        assertTrue(day.films.any { it.title == "Violetta Villas" })
+
+        val homepageHtml = html.replace(
+            "<title>Repertuar 1 stycznia 2027 - Kino CHARLIE</title>",
+            "<title>Kino CHARLIE w Łodzi, ul. Piotrkowska 203/205</title>",
+        )
+        assertThrows(IllegalArgumentException::class.java) {
+            parser.parseDay(homepageHtml, LocalDate.parse("2027-01-01"), 100L)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            parser.parseDay(html, LocalDate.parse("2027-01-02"), 100L)
+        }
+    }
 }

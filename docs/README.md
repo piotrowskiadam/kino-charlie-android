@@ -39,6 +39,7 @@ Punkt wejścia dla kolejnych zmian w aplikacji. Opis aktualnej implementacji jes
 | [Raport 0.1.11](qa/2026-12-24-0.1.11.md) | Wyróżnienia pokazów specjalnych i cykli (`SpecialScreeningCallout`) |
 | [Raport 0.1.12](qa/2026-12-31-0.1.12.md) | Eksport seansu do kalendarza i weryfikacja lokalnego APK |
 | [Raport 0.1.13](qa/2026-12-31-0.1.13.md) | Link do biletów w opisie wydarzenia |
+| [Raport 0.1.14](qa/2027-01-01-0.1.14.md) | Poprawka parsera dla dzisiejszego nagłówka repertuaru na `charlie.pl` |
 | [Weryfikacja licencji](qa/2026-10-31-license.md) | Zmiana dokumentacyjna: MIT, zakres praw i odnośniki |
 | [Śledzenie prac](agents/issue-tracker.md) | Miejsce zapisu zakresu zmian i ograniczeń |
 | [Instrukcje dla agentów](../AGENTS.md) | Warunki sięgania do dokumentów i ich aktualizowania |

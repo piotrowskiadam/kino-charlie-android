@@ -55,7 +55,13 @@ class CharlieParser {
     fun parseDay(html: String, date: LocalDate, fetchedAt: Long): ScheduleDay {
         val document = Jsoup.parse(html, "https://www.charlie.pl/")
         val dateHeading = date.format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("pl")))
-        require(document.select("h1").any { it.text().contains("Repertuar $dateHeading") }) {
+        val hasStandardHeading = document.select("h1").any { it.text().contains("Repertuar $dateHeading") }
+        val hasTodayHeading = document.title().contains("Repertuar $dateHeading") &&
+            document.select("b, strong").any {
+                val text = it.text()
+                text.startsWith("Repertuar ") && text.contains(dateHeading)
+            }
+        require(hasStandardHeading || hasTodayHeading) {
             "Unexpected schedule page for $date"
         }
         val structured = document.select("script[type=application/ld+json]").mapNotNull {
